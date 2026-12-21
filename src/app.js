@@ -13,7 +13,7 @@
   function ic(n){return '<svg class="i"><use href="#i-'+n+'"/></svg>'}
 
   /* رابط سيرفر Apps Script (ينتهي بـ /exec). فارغ = الحفظ على الجهاز فقط. */
-  var API_URL='';
+  var API_URL='https://script.google.com/macros/s/AKfycbzDxTJJyBefQnXjcOg9Gz6xvf3U1Q0r10W4_UVcQbeUYLFj73b0Syjn4Ie3XamzEnLHdQ/exec';
   /* text/plain يتفادى طلب CORS المسبق الذي لا يقبله Apps Script */
   function send(data){
     return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
