@@ -1,0 +1,26 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python build.py
+      - run: python -m guard
+      - run: python -m unittest discover -s tests -t . -v
+      - name: commit built files
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "minbar-bot"
+          git config user.email "minbar-bot@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || (git commit -m "build: index.html" && git push)
+  
