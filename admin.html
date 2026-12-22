@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>منبر · لوحة الإدارة</title>
+<meta name="claude:search" content="لوحة إدارة لمنصة منبر التي تجمع المؤتمرات والملتقيات والندوات وورشات العمل في الجزائر والعالم. تعرض عدد المؤتمرات المنشورة والتسجيل المفتوح والقادمة، وتتيح للمدير إضافة المؤتمرات وتعديلها وحذفها وتصدير ملف events.json. تصميم زجاجي شفاف مع شريط جانبي وبطاقات ملونة، ويمكن إرفاق صورة لكل مؤتمر. تبدأ فارغة، وفي الوضع الداكن تتحول الألوان إلى الذهبي.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+:root{--bg:#F1F5F3;--card:#fff;--ink:#16221D;--muted:#66726C;--line:#E4EAE7;--side:#0F3D2E;--btn:#0F3D2E;--act:#1F6B4E;--ok:#1D7447;--bad:#A63D3D;--warn:#8F6F1E;--soft:#EEF3F0;--field:#fff;--emph:#0F3D2E;--sh:0 2px 14px rgba(15,61,46,.07);--blob:#DCEFE5;--head:linear-gradient(100deg,#fff 30%,#E7F2EC);
+--c1:#E2F4EA;--i1:#0F3D2E;--c2:#FDEBD3;--i2:#B9701B;--c3:#E1EAFB;--i3:#3B6FD4;--c4:#EBE3F9;--i4:#7B5BD0;color-scheme:light;
+--ar:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--disp:'Reem Kufi','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F0D07;--card:#1E1A0E;--ink:#F3EAD3;--muted:#BDB49C;--line:rgba(255,235,180,.12);--side:#17130A;--btn:#C8A24A;--act:#E0B94F;--ok:#E6CA82;--bad:#E28A8A;--warn:#E6CA82;--soft:rgba(255,235,180,.07);--field:rgba(255,235,180,.07);--emph:#E6CA82;--sh:0 18px 50px -20px rgba(0,0,0,.75);--blob:rgba(200,162,74,.2);--head:rgba(48,40,18,.5);--c1:rgba(230,202,130,.16);--i1:#E6CA82;--glass:rgba(52,43,18,.5);--glass-line:rgba(255,235,180,.14);--shine:rgba(255,235,180,.12);--b1:rgba(200,162,74,.26);--b2:rgba(230,150,60,.16);--b3:rgba(200,162,74,.1);--asd:rgba(26,21,9,.72);--onb:#1B1405;--navon:linear-gradient(90deg,rgba(200,162,74,.4),rgba(200,162,74,.16));--mq:rgba(230,202,130,.45);--tip:rgba(200,162,74,.16);--tipi:#F3EAD3;--tagok:rgba(230,202,130,.2);--dot:#E6CA82;--art:linear-gradient(120deg,rgba(255,235,180,.14),rgba(255,190,110,.08));--artc:#E6CA82;--c2:rgba(232,160,70,.16);--i2:#F0B66A;--c3:rgba(90,130,230,.18);--i3:#8FB0F5;--c4:rgba(140,110,220,.2);--i4:#B9A3F2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F0D07;--card:#1E1A0E;--ink:#F3EAD3;--muted:#BDB49C;--line:rgba(255,235,180,.12);--side:#17130A;--btn:#C8A24A;--act:#E0B94F;--ok:#E6CA82;--bad:#E28A8A;--warn:#E6CA82;--soft:rgba(255,235,180,.07);--field:rgba(255,235,180,.07);--emph:#E6CA82;--sh:0 18px 50px -20px rgba(0,0,0,.75);--blob:rgba(200,162,74,.2);--head:rgba(48,40,18,.5);--c1:rgba(230,202,130,.16);--i1:#E6CA82;--glass:rgba(52,43,18,.5);--glass-line:rgba(255,235,180,.14);--shine:rgba(255,235,180,.12);--b1:rgba(200,162,74,.26);--b2:rgba(230,150,60,.16);--b3:rgba(200,162,74,.1);--asd:rgba(26,21,9,.72);--onb:#1B1405;--navon:linear-gradient(90deg,rgba(200,162,74,.4),rgba(200,162,74,.16));--mq:rgba(230,202,130,.45);--tip:rgba(200,162,74,.16);--tipi:#F3EAD3;--tagok:rgba(230,202,130,.2);--dot:#E6CA82;--art:linear-gradient(120deg,rgba(255,235,180,.14),rgba(255,190,110,.08));--artc:#E6CA82;--c2:rgba(232,160,70,.16);--i2:#F0B66A;--c3:rgba(90,130,230,.18);--i3:#8FB0F5;--c4:rgba(140,110,220,.2);--i4:#B9A3F2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--ar)}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.app{display:flex;gap:16px;padding:12px;min-height:100vh}
+aside{width:236px;flex:none;background:var(--side);color:#F6F0E1;border-radius:22px;position:sticky;top:12px;height:calc(100vh - 24px);display:flex;flex-direction:column;padding:20px 12px 0;overflow:hidden}
+aside :focus-visible{outline-color:#E6CA82}
+.logo{text-align:center;padding:2px 0 18px}.logo svg{width:92px;height:auto}.logo b{display:block;font:700 34px/1.1 var(--disp)}
+nav{display:flex;flex-direction:column;gap:4px}
+nav a,nav button{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;background:none;border:0;font:inherit;padding:10px 14px;border-radius:12px;cursor:pointer;text-align:start;width:100%}
+nav a:hover,nav button:hover{background:rgba(255,255,255,.08)}
+nav a.on{background:linear-gradient(90deg,#1F6B4E,#16553F);font-weight:700}
+nav hr{border:0;border-top:1px solid rgba(255,255,255,.14);margin:10px 8px}
+.bd{margin-inline-start:auto;background:#9AA5A0;color:#fff;border-radius:10px;font-size:12px;min-width:22px;text-align:center}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.flip{transform:scaleX(-1)}
+.mosque{margin-top:auto;width:100%;height:auto}
+.col{flex:1;min-width:0}
+header{display:flex;align-items:center;gap:14px;background:var(--head);border-radius:16px;padding:14px 20px;margin-bottom:16px}
+.hi{margin-inline-end:auto;border-inline-start:3px solid var(--act);padding-inline-start:14px}
+.hi h1{font:700 24px/1.4 var(--ar);margin:0}.hi p{margin:0;color:var(--muted);font-size:14px}
+.hb{background:none;border:0;color:var(--ink);cursor:pointer;position:relative;padding:6px;border-radius:50%;display:flex}
+.hb .ic{width:24px;height:24px}
+.hb i{position:absolute;top:-3px;inset-inline-start:-3px;background:#E04646;color:#fff;font:700 11px/16px var(--ar);min-width:16px;border-radius:8px;text-align:center}
+.sep{width:1px;height:28px;background:var(--line)}
+.usr{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.usr b{display:block;line-height:1.3}.usr small{color:var(--muted);font-size:12px}
+.usr small:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2FA866;margin-inline-end:5px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--btn);color:#fff;display:flex;align-items:center;justify-content:center}.av .ic{width:24px;height:24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.sc{position:relative;overflow:hidden;border-radius:16px;padding:16px 18px 46px;display:grid;grid-template-columns:1fr auto;align-items:start;box-shadow:var(--sh);background:var(--c);color:var(--i)}
+.k1{--c:var(--c1);--i:var(--i1)}.k2{--c:var(--c2);--i:var(--i2)}.k3{--c:var(--c3);--i:var(--i3)}.k4{--c:var(--c4);--i:var(--i4)}
+.sc b{display:block;font:700 30px/1.2 var(--ar);color:var(--ink)}.sc span{font-size:14px;color:var(--ink)}
+.sc .si{width:40px;height:40px;stroke-width:1.8}
+.tr{grid-column:2;font-size:13px;display:flex;align-items:center;gap:3px;justify-content:flex-end}.tr .ic{width:14px;height:14px}
+.w{position:absolute;inset-inline:0;bottom:0;width:100%;height:42px}
+.cols{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.side>*+*{margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:18px;margin-bottom:16px}
+.cols .card,.side .card{margin-bottom:0}
+.pt{font:700 24px/1.4 var(--ar);margin:0 0 14px}
+.ch{display:flex;align-items:center;gap:8px;font:700 17px/1.4 var(--ar);margin:0 0 12px}.ch .ic{color:var(--emph)}
+.ch a{margin-inline-start:auto;font:400 14px var(--ar);color:var(--ok);text-decoration:none;display:flex;align-items:center;gap:4px}.ch a .ic{width:16px;height:16px;color:inherit}
+.btn{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:5px 14px;cursor:pointer;margin-inline-end:4px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--act)}
+.btn.pri{background:var(--btn);color:#fff;border-color:var(--btn);padding:11px 24px;border-radius:12px;font-weight:500;font-size:15px;justify-content:center}
+.btn.danger{color:var(--bad)}.btn.big{width:100%;padding:16px;font-size:16px;margin:0}
+.empty{text-align:center;padding:6px 10px 22px}.empty svg{width:230px;max-width:80%;color:var(--emph)}
+.empty h3{font:700 20px var(--ar);margin:0}.empty p{color:var(--muted);margin:2px 0 16px}
+.art{border-radius:10px;background:linear-gradient(120deg,#dfe8fb,#fbe9cf);padding:8px;margin-bottom:8px;text-align:center}.art svg{max-width:100%}
+.ctr{text-align:center;margin:0}.mu{color:var(--muted)}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2FA866;margin-inline-end:6px}
+.tip{background:var(--btn);color:#F6F0E1;border-radius:14px;padding:14px 16px;font-size:13.5px}.tip b{display:flex;align-items:center;gap:6px;color:#E6CA82}.tip p{margin:4px 0 0}
+.row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row>div{flex:1;min-width:0}.row small{display:block;color:var(--muted)}
+.tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.tools input{flex:1;min-width:200px;width:auto}.tools select{width:auto}.tools .btn.pri{padding:7px 18px}
+input,select,textarea{font:inherit;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 11px;width:100%}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:start;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--muted);font-size:14px}tr:last-child td{border:0}
+.tag{display:inline-block;border-radius:8px;padding:0 10px;font-size:13px;background:var(--soft);white-space:nowrap}
+.tag.open{background:rgba(79,168,116,.2);color:var(--ok)}.tag.closing{background:rgba(200,162,74,.26);color:var(--warn)}.tag.soon{color:var(--act)}.tag.closed,.tag.past{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.grid .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:3px}label small{color:var(--muted);font-weight:400}
+.err{color:var(--bad);margin:12px 0 0;padding:0;list-style:none}
+.steps{margin:0;padding-inline-start:22px;color:var(--muted)}code{direction:ltr;unicode-bidi:embed;background:var(--soft);border-radius:4px;padding:0 6px;font-size:14px}
+textarea.json{direction:ltr;text-align:left;font:13px/1.5 ui-monospace,Consolas,monospace;min-height:200px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.two .card{margin:0}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}.bar>span:first-child{width:110px}.tk{flex:1;background:var(--soft);border-radius:5px;height:10px}.tk i{display:block;height:10px;border-radius:5px;background:var(--act)}
+.lg{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.lg:last-child{border:0}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-start:20px;background:var(--side);color:#F6F0E1;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}#toast.show{opacity:1}
+@media (max-width:980px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.app{flex-direction:column;padding:8px}aside{width:auto;height:auto;position:static;padding:12px 10px}.logo{padding-bottom:8px}.logo svg{width:64px}.logo b{font-size:26px}nav{flex-direction:row;overflow-x:auto}nav a,nav button{white-space:nowrap;width:auto}nav hr,.mosque{display:none}header{flex-wrap:wrap;padding:12px 14px}.hi{flex-basis:100%}.usr small{display:none}}
+:root{--glass:rgba(255,255,255,.55);--glass-line:rgba(255,255,255,.85);--shine:rgba(255,255,255,.7);--sh:0 18px 50px -22px rgba(15,61,46,.35);--b1:rgba(79,168,116,.34);--b2:rgba(200,162,74,.3);--b3:rgba(15,61,46,.14);--asd:rgba(15,61,46,.86);--onb:#fff;--navon:linear-gradient(90deg,#1F6B4E,#16553F);--mq:rgba(126,211,162,.45);--tip:#0F3D2E;--tipi:#F6F0E1;--tagok:rgba(79,168,116,.2);--dot:#2FA866;--art:linear-gradient(120deg,rgba(223,232,251,.9),rgba(251,233,207,.9));--artc:#2A2A2A;--field:rgba(255,255,255,.6);--c1:rgba(150,215,180,.5);--c2:rgba(250,205,150,.5);--c3:rgba(160,190,245,.5);--c4:rgba(200,175,245,.5)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px 420px at 90% 4%,var(--b1),transparent 70%),radial-gradient(560px 460px at 8% 94%,var(--b2),transparent 70%),radial-gradient(480px 400px at 52% 48%,var(--b3),transparent 70%)}
+.card,header,.sc{-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--glass-line);box-shadow:var(--sh),inset 0 1px 0 var(--shine)}
+.card,header{background:var(--glass)}
+aside{background:var(--asd);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:1px solid rgba(255,255,255,.16);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.18)}
+nav a.on{background:var(--navon)}
+input,select,textarea{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.btn{background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn.pri{background:var(--btn);color:var(--onb);box-shadow:0 8px 20px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.av{color:var(--onb)}.tip{background:var(--tip);color:var(--tipi);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}.tag.open{background:var(--tagok)}
+.dot,.usr small:before{background:var(--dot)}.art{background:var(--art);color:var(--artc)}.art img{width:100%;max-height:130px;object-fit:cover;border-radius:8px;display:block}
+.th{width:58px;height:44px;object-fit:cover;border-radius:8px;flex:none}.th.fl{float:inline-start;margin-inline-end:10px}
+.pv{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}.pv img{max-width:240px;max-height:150px;border-radius:12px;object-fit:cover;border:1px solid var(--glass-line)}
+input[type=file]{padding:6px}input[type=file]::file-selector-button{font:inherit;background:var(--btn);color:var(--onb);border:0;border-radius:8px;padding:5px 14px;margin-inline-end:10px;cursor:pointer}
+#toast{background:var(--asd);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+
+.chat{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto;padding:4px 2px 10px}
+.msg{max-width:88%;padding:10px 14px;border-radius:14px;line-height:1.8;font-size:14.5px;white-space:normal;word-break:break-word}
+.msg.a{background:var(--soft);align-self:flex-start;border-top-right-radius:4px}
+.msg.u{background:var(--btn);color:#fff;align-self:flex-end;border-top-left-radius:4px}
+.msg.sys{align-self:center;background:transparent;color:var(--muted);font-size:13px;padding:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.chips button:hover{border-color:var(--act);color:var(--act)}
+.aibox{display:flex;gap:10px;align-items:flex-end;margin-top:12px}
+.aibox textarea{flex:1;min-height:64px;resize:vertical;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit}
+.ainote{background:#FFF6DD;border:1px solid #E6CA82;color:#5B4510;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+:root[data-theme=dark] .ainote{background:#2A2412;color:#E6CA82}
+.dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--muted);animation:b 1s infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}@keyframes b{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside><div class="logo" id="logo"></div><nav id="nav"></nav><div id="mq"></div></aside>
+<div class="col"><header id="hd"></header><main id="main"></main></div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+const SC={dz:"الجزائر",intl:"دولي"},CAT={sci:"علمي وطبي",uni:"جامعي",pro:"مهني وريادة",work:"ورشة وتدريب"},MODES=["حضوري","عن بعد","مختلط"],
+ST={open:"التسجيل مفتوح",closing:"آخر أجل قريب",soon:"يفتح قريبًا",closed:"انتهى التسجيل",past:"انتهى المؤتمر"},K={e:"minbar.admin.events",l:"minbar.admin.log",n:"minbar.admin.name"};
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(x){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(x){return false}};
+const SB=(()=>{try{return parent.MINBAR_SB||null}catch(x){return null}})(),PK="minbar.admin.pw";
+let events=[],reqs=[],pw=(()=>{try{return localStorage.getItem(PK)||sessionStorage.getItem(PK)||""}catch(x){return""}})(),phase=pw?"load":"out",gateMsg="",saving=false,log=ld(K.l,[]),adm=ld(K.n,"أمين المدير"),q={s:"",c:"",t:""},editing=null,errs=[],armed=null,draft=null;
+if(!Array.isArray(log))log=[];if(typeof adm!=="string")adm="أمين المدير";
+const P={home:"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",cal:"M7 3v3M17 3v3M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 9h16M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01",users:"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.5 2.3 3.5 5.2",clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",bars:"M5 20v-9M12 20V4M19 20v-6",gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",hist:"M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2",out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",plus:"M12 5v14M5 12h14",bell:"M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0",moon:"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",sun:"M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4",chev:"M6 9l6 6 6-6",left:"M19 12H5M12 19l-7-7 7-7",bulb:"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z",chk:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12.5l3 3 5-6",up:"M12 19V5M5 12l7-7 7 7",user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6"};
+const ic=(n,c)=>`<svg class="ic ${c||""}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const LOGO=`<svg viewBox="0 0 120 84" aria-hidden="true"><g fill="#F6F0E1"><path d="M60 5v7" stroke="#E6CA82" stroke-width="3"/><path d="M44 30a16 16 0 0 1 32 0z" fill="#E6CA82"/><path d="M28 38 60 28l32 10z"/><path d="M33 41h8v20h-8zM47 41h8v20h-8zM65 41h8v20h-8zM79 41h8v20h-8z"/><path d="M28 62h64v4H28z"/><path d="M10 70c20-4 36-2 50 6 14-8 30-10 50-6v9c-20-4-36-2-50 6-14-8-30-10-50-6z"/></g></svg><b>منبر</b>`;
+const PULP=`<svg viewBox="0 0 150 76" width="150" aria-hidden="true"><path d="M46 52h58l-5 22H51z" fill="#7A4A2A"/><rect x="40" y="46" width="70" height="8" rx="2" fill="#93603A"/><path d="M75 46V32M56 20c5 9 12 13 19 13s14-4 19-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="56" cy="17" r="4.5" fill="currentColor"/><circle cx="94" cy="17" r="4.5" fill="currentColor"/></svg>`;
+const EMPTY=`<svg viewBox="0 0 240 170" aria-hidden="true"><path d="M26 96C18 56 66 24 118 30s104 22 96 68-50 58-100 56S34 136 26 96z" style="fill:var(--blob)"/><g stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".7"><path d="M44 46l12 8M36 66l14 2M58 30l8 10"/></g><rect x="78" y="46" width="88" height="82" rx="12" style="fill:var(--card)" stroke="currentColor" stroke-width="5"/><path d="M78 70h88M100 36v18M144 36v18" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><g style="fill:var(--ok)"><rect x="94" y="82" width="12" height="12" rx="2"/><rect x="116" y="82" width="12" height="12" rx="2"/><rect x="138" y="82" width="12" height="12" rx="2"/><rect x="94" y="104" width="12" height="12" rx="2"/><rect x="116" y="104" width="12" height="12" rx="2"/></g><circle cx="164" cy="124" r="26" style="fill:var(--card)" stroke="currentColor" stroke-width="5"/><path d="M164 108v16l11 7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const MOSQUE=`<svg class="mosque" viewBox="0 0 236 150" aria-hidden="true"><g fill="rgba(255,255,255,.05)" style="stroke:var(--mq)" stroke-width="1.5"><path d="M70 150V92a38 38 0 0 1 76 0v58z"/><path d="M108 54V40M102 40h12"/><path d="M178 150V66l7-16 7 16v84zM185 50V38"/><path d="M40 150v-34a14 14 0 0 1 28 0v34"/><path d="M90 150v-26a18 18 0 0 1 36 0v26"/></g></svg>`;
+const WAVE=`<svg class="w" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26C25 14 42 34 72 24s52-12 78 0 38-4 50-8v24H0z" fill="currentColor" opacity=".18"/><path d="M0 26C25 14 42 34 72 24s52-12 78 0 38-4 50-8" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/></svg>`;
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,"0"),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`},diff=a=>Math.round((new Date(a+"T00:00:00")-new Date(today()+"T00:00:00"))/864e5);
+const status=e=>{const o=e.opens||e.deadline,en=e.end||e.start,t=today();return en<t?"past":o>t?"soon":diff(e.deadline)<0?"closed":diff(e.deadline)<=7?"closing":"open"};
+const fmt=d=>d?new Date(d+"T00:00:00").toLocaleDateString("ar-DZ-u-nu-latn",{day:"numeric",month:"short",year:"numeric"}):"—";
+const stamp=t=>{const d=new Date(t);return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} • ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const cnt=s=>events.filter(e=>[].concat(s).includes(status(e))).length,upc=()=>events.filter(e=>e.start>=today());
+const out=()=>JSON.stringify(events.map(({img,...r})=>img&&/^events-img\//.test(img)?{...r,img}:r),null,2)+"\n",nimg=()=>events.filter(e=>/^data:/.test(e.img||"")).length;
+const toSite=()=>{if(parent!==window)parent.postMessage("minbar-close","*");else location.href="index.html"};
+const note=(k,t)=>{log.unshift({k,t,at:Date.now()});log=log.slice(0,100);sv(K.l,log)};
+
+/* ===== الاتصال بـ Supabase: تسجيل دخول المدير والقراءة والكتابة. الصلاحيات تُفرض في القاعدة (RLS) ===== */
+const drop=()=>{pw="";try{localStorage.removeItem(PK);sessionStorage.removeItem(PK)}catch(x){}};
+/* كل عمليات الإدارة تمر عبر دوال في القاعدة تتحقق من كلمة السر (مخزنة مشفّرة هناك). القراءة العامة للمؤتمرات بلا كلمة سر. */
+async function call(path,opt){
+  const r=await fetch(SB.url+"/rest/v1/"+path,{...opt,headers:{apikey:SB.key,"Content-Type":"application/json"},cache:"no-store"});
+  if(!r.ok)throw{status:r.status};
+  const t=await r.text();return t?JSON.parse(t):null}
+const rpc=async(fn,args)=>{if(!pw)throw{status:401};const r=await call("rpc/"+fn,{method:"POST",body:JSON.stringify({p:pw,...(args||{})})});if(r===null)throw{status:401};return r};
+/* التعديل أو الحذف الذي ترفضه RLS يرجع قائمة فارغة لا خطأ */
+const must=r=>{if(r!==true&&!(Array.isArray(r)&&r.length))throw{status:403};return r};
+const why=x=>({401:"كلمة السر غير صحيحة",429:"محاولات خاطئة كثيرة، انتظر 10 دقائق ثم أعد المحاولة",403:"تعذّر التنفيذ: العنصر غير موجود أو غير مسموح",404:"الجداول غير جاهزة: شغّل كود SQL في Supabase",400:"البيانات مرفوضة من القاعدة"}[x&&x.status]||"تعذّر الاتصال بقاعدة البيانات، تحقق من الإنترنت وأعد المحاولة");
+const fail=x=>{if(x&&x.status===401){drop();phase="out";gateMsg=why(x);render()}else toast(why(x))};
+const noId=({id,...r})=>r,toEvents=rows=>rows.map(x=>({...x.data,id:x.id}));
+const loadReqs=async()=>{reqs=await rpc("admin_requests")};
+async function load(){
+  if(!SB){phase="out";gateMsg="إعداد القاعدة غير موجود";render();return}
+  phase="load";render();
+  try{if(await rpc("admin_check")!==true)throw{status:401};
+    const[ev]=await Promise.all([call("events?select=id,data&order=id"),loadReqs()]);events=toEvents(ev);phase="in";gateMsg=""}
+  catch(x){phase=x&&(x.status===401||x.status===429)?"out":"error";if(x&&x.status===401)drop();gateMsg=why(x)}
+  render()}
+/* المؤتمرات التي حفظتها اللوحة القديمة في هذا المتصفح فقط */
+const oldLocal=()=>{const o=ld(K.e,[]);return !ld("minbar.admin.moved",false)&&Array.isArray(o)?o:[]};
+const moveBox=()=>{const n=oldLocal().length;return n?`<div class="ainote"><b>${ic("bulb")} وجدنا ${n} من المؤتمرات محفوظة في هذا المتصفح فقط.</b> ارفعها إلى القاعدة ليراها الزوار من كل الأجهزة. <p style="margin:8px 0 0"><button class="btn pri" data-a="move">رفعها الآن</button> <button class="btn" data-a="nomove">تجاهل</button></p></div>`:""};
+async function move(){
+  const good=[],bad=[],has=new Set(events.map(e=>e.t+"|"+e.start));
+  oldLocal().forEach(e=>{if(!e||typeof e!=="object")return;if(validate(e).length){bad.push(String(e.t||"بلا عنوان"));return}const c=clean(e);if(!has.has(c.t+"|"+c.start)){has.add(c.t+"|"+c.start);good.push(noId(c))}});
+  if(good.length)events=events.concat(toEvents(await rpc("admin_event_insert",{rws:good})));
+  sv("minbar.admin.moved",true);note("imp",`رُفع ${good.length} من المؤتمرات من هذا المتصفح`);
+  if(bad.length)note("imp","لم تُرفع لنقص بياناتها: "+bad.join("، "));
+  toast(`تم رفع ${good.length}`+(bad.length?`، وتعذّر ${bad.length} (التفاصيل في سجل النشاطات)`:""))}
+function csv(){
+  const cell=v=>{let t=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(t))t="'"+t;return'"'+t.replace(/"/g,'""')+'"'};
+  const head=["التاريخ","الاسم","الإيميل","الهاتف","الميلاد","العنوان","المستوى","الصفة","التخصص","المؤسسة","الخبرة","المجتمعات","الدافع"];
+  const rows=reqs.map(r=>{const d=r.details||{};return[stamp(r.created_at),r.name,r.email,r.phone,d.birth,d.addr,d.level,d.role,d.major,d.inst,d.rate,secNames(d.secs),r.message]});
+  const u=URL.createObjectURL(new Blob(["\ufeff"+[head,...rows].map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"})),l=document.createElement("a");
+  l.href=u;l.download="join-requests.csv";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1e3)}
+const SECN={dz:"الجزائر",intl:"دولي",sci:"علمي وطبي",uni:"جامعي",pro:"مهني وريادة",work:"ورشات"},secNames=v=>(Array.isArray(v)?v:[]).map(x=>SECN[x]||"").filter(Boolean).join("، ");
+function gate(){
+  if(phase==="load")return `<div class="card"><p class="ctr mu">جارٍ التحميل...</p></div>`;
+  if(phase==="error")return `<div class="card" style="max-width:460px;margin:auto"><p class="err" role="alert">${esc(gateMsg)}</p><p><button class="btn pri" data-a="retry">إعادة المحاولة</button> <button class="btn" data-a="logout">تسجيل الخروج</button></p></div>`;
+  return `<form class="card" id="lf" style="max-width:420px;margin:auto"><h3 class="ch">${ic("user")}دخول المدير</h3><input type="text" autocomplete="username" value="minbar-admin" hidden aria-hidden="true"><label for="lp">كلمة سر الإدارة</label><input id="lp" type="password" dir="ltr" required autocomplete="current-password"><label style="margin-top:10px;display:flex;gap:8px;align-items:center"><input id="lr" type="checkbox" checked style="width:auto"> ابقني مسجّلًا على هذا الجهاز</label>${gateMsg?`<p class="err" role="alert">${esc(gateMsg)}</p>`:""}<p style="margin:16px 0 0"><button class="btn pri" type="submit">دخول</button></p></form>`}
+document.addEventListener("submit",async e=>{if(e.target.id!=="lf")return;e.preventDefault();const b=e.target.querySelector("button[type=submit]");if(b.disabled)return;b.disabled=true;
+  pw=$("lp").value;const keep=$("lr").checked;
+  try{if(await rpc("admin_check")!==true)throw{status:401};try{(keep?localStorage:sessionStorage).setItem(PK,pw)}catch(x){}await load()}
+  catch(x){pw="";gateMsg=why(x);render()}});
+const dark=()=>{const d=document.documentElement.dataset.theme;return d?d==="dark":matchMedia("(prefers-color-scheme:dark)").matches};
+function toast(m){const e=$("toast");e.textContent=m;e.className="show";clearTimeout(toast.x);toast.x=setTimeout(()=>e.className="",2600)}
+const isD=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||"")&&new Date(v+"T00:00:00Z").toISOString().slice(0,10)===v;
+const validate=e=>{const r=[],n={t:"العنوان",org:"الجهة المنظمة",city:"المدينة",lang:"لغة المؤتمر",d:"الوصف"};
+ Object.keys(n).forEach(k=>{if(!e[k]||!String(e[k]).trim())r.push(`حقل «${n[k]}» إجباري`)});
+ if(!SC[e.scope])r.push("اختر النطاق");if(!CAT[e.cat])r.push("اختر الصنف");if(!MODES.includes(e.mode))r.push("اختر نمط الحضور");
+ [["deadline","آخر أجل للتسجيل"],["start","تاريخ البداية"]].forEach(([k,l])=>{if(!e[k])r.push(`حقل «${l}» إجباري`);else if(!isD(e[k]))r.push(`«${l}» ليس تاريخًا صحيحًا`)});
+ [["opens","فتح التسجيل"],["end","تاريخ النهاية"]].forEach(([k,l])=>{if(e[k]&&!isD(e[k]))r.push(`«${l}» ليس تاريخًا صحيحًا`)});
+ if(e.link&&!/^https?:\/\/[^\s"'<>]+$/i.test(e.link))r.push("رابط التسجيل يجب أن يبدأ بـ http أو https");if(e.img&&!/^(data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+|https?:\/\/[^\s"'<>]+|events-img\/[\w.-]+\.(?:jpe?g|png|webp))$/.test(e.img))r.push("الصورة غير صالحة");
+ if(!r.length&&isD(e.deadline)&&isD(e.start)){const o=e.opens||e.deadline,en=e.end||e.start;if(o>e.deadline)r.push("تاريخ فتح التسجيل بعد آخر أجل");if(en<e.start)r.push("تاريخ النهاية قبل البداية");if(e.deadline>en)r.push("آخر أجل للتسجيل بعد نهاية المؤتمر")}
+ return r};
+const clean=e=>{const s=v=>String(v).trim(),o={id:e.id,t:s(e.t),org:s(e.org),city:s(e.city),scope:e.scope,cat:e.cat,mode:e.mode,lang:s(e.lang),deadline:e.deadline,start:e.start,d:s(e.d)};
+ if(e.country&&s(e.country))o.country=s(e.country);if(e.opens)o.opens=e.opens;if(e.end)o.end=e.end;if(e.link&&s(e.link))o.link=s(e.link);if(e.img)o.img=String(e.img);return o};
+const nvs=[["home","الرئيسية","home"],["ai","المساعد الذكي","bulb"],["events","إدارة المؤتمرات","cal"],["reg","التسجيلات","users"],["sched","المواعيد والجدول","clock"],["stats","الإحصائيات","bars"],["settings","إعدادات المنصة","gear"],["log","سجل النشاطات","hist"]];
+const view=()=>{const h=(location.hash||"#home").slice(1);return nvs.some(n=>n[0]===h)||h==="edit"?h:"home"};
+function nav(){const v=view()==="edit"?"events":view();$("nav").innerHTML=nvs.map(([id,l,i])=>`<a href="#${id}" class="${v===id?"on":""}">${ic(i)}<span>${l}</span>${id==="reg"?`<span class="bd">${reqs.length}</span>`:""}</a>`).join("")+`<hr><button data-a="logout">${ic("user")}<span>تسجيل الخروج</span></button><button id="lo">${ic("out","flip")}<span>الخروج إلى الموقع</span></button>`}
+function head(){$("hd").innerHTML=`<div class="hi"><h1>مرحبًا بك في لوحة إدارة منبر</h1><p>تحكّم في جميع جوانب المنصة بكل سهولة وأمان</p></div><button class="btn pri" data-a="prev" style="margin-inline-end:6px">معاينة الموقع</button><button class="hb" id="th" aria-label="تبديل الوضع الداكن">${ic(dark()?"sun":"moon")}</button><i class="sep"></i><button class="hb" id="bl" aria-label="التنبيهات">${ic("bell")}<i>${cnt("closing")}</i></button><i class="sep"></i><a class="usr" href="#settings">${ic("chev")}<span><b>${esc(adm)}</b><small>مدير النظام</small></span><span class="av">${ic("user")}</span></a>`}
+const addBtn=(c)=>`<a class="btn pri ${c||""}" href="#edit" data-new="1">${ic("plus")} إضافة مؤتمر جديد</a>`;
+const emptyBox=(h,p,b=1)=>`<div class="empty">${EMPTY}<h3>${h||"لا توجد مؤتمرات مضافة بعد"}</h3><p>${p||"قم بإضافة مؤتمر جديد لعرضه هنا"}</p>${b&&!h?addBtn():""}</div>`;
+const row=e=>{const s=status(e);return `<div class="row">${e.img?`<img class="th" src="${esc(e.img)}" alt="">`:""}<div><b>${esc(e.t)}</b><small>${esc(e.org)} · ${esc(e.city)} · ${fmt(e.start)}</small></div><span class="tag ${s}">${ST[s]}</span><button class="btn" data-a="edit" data-id="${e.id}">تعديل</button></div>`};
+function home(){const rec=[...events].sort((a,b)=>b.id-a.id).slice(0,5),nx=upc().sort((a,b)=>a.start<b.start?-1:1)[0],ad=log.filter(l=>l.k==="add"&&Date.now()-l.at<2592e6).length,
+ cs=[["k1","مؤتمرات منشورة",events.length,"cal",ad?`${ic("up")} +${ad} هذا الشهر`:"—"],["k2","تسجيل مفتوح",cnt(["open","closing"]),"users","—"],["k3","مؤتمرات قادمة",upc().length,"chk","—"],["k4","طلبات الانضمام",reqs.length,"users","—"]];
+ return `${moveBox()}<div class="stats">${cs.map(c=>`<div class="sc ${c[0]}"><div><b>${c[2]}</b><span>${c[1]}</span></div>${ic(c[3],"si")}<div class="tr">${c[4]}</div>${WAVE}</div>`).join("")}</div>
+<div class="cols"><div class="card"><h3 class="ch">${ic("cal")}المؤتمرات الأخيرة<a href="#events">عرض الكل ${ic("left")}</a></h3>${rec.length?rec.map(row).join(""):emptyBox()}</div>
+<div class="side">${addBtn("big")}<div class="card"><h3 class="ch">${ic("cal")}أقرب مؤتمر</h3><div class="art">${nx&&nx.img?`<img src="${esc(nx.img)}" alt="">`:PULP}</div>${nx?`<b>${esc(nx.t)}</b><p class="mu" style="margin:0">${fmt(nx.start)} · ${esc(nx.city)}</p>`:`<p class="ctr">لا يوجد مؤتمرات حاليًا</p><p class="ctr mu">-</p>`}</div>
+<div class="card"><h3 class="ch">${ic("gear")}النظام</h3><div class="kv"><span><i class="dot"></i>آخر تحديث</span><span>${log[0]?stamp(log[0].at):"—"}</span></div><div class="kv"><span>إصدار اللوحة</span><span>v1.0.0</span></div></div>
+<div class="tip"><b>${ic("bulb")} معلومة سريعة</b><p>ما تحفظه هنا يظهر للزوار مباشرة من أي جهاز.</p></div></div></div>`}
+function list(){const l=events.filter(e=>(!q.s||(e.t+e.org+e.city).includes(q.s))&&(!q.c||e.cat===q.c)&&(!q.t||status(e)===q.t)),o=(m,v,a)=>`<option value="">${a}</option>`+Object.keys(m).map(k=>`<option value="${k}"${v===k?" selected":""}>${m[k]}</option>`).join("");
+ return `<h2 class="pt">إدارة المؤتمرات</h2>${moveBox()}<div class="card">${!events.length?emptyBox():`<div class="tools"><input id="qs" placeholder="ابحث بالعنوان أو الجهة أو المدينة" value="${esc(q.s)}" aria-label="بحث"><select id="qc" aria-label="الصنف">${o(CAT,q.c,"كل الأصناف")}</select><select id="qt" aria-label="الحالة">${o(ST,q.t,"كل الحالات")}</select>${addBtn()}</div><div class="wrap"><table><tr><th>المؤتمر</th><th>الصنف</th><th>التاريخ</th><th>الحالة</th><th></th></tr>${l.length?l.map(e=>{const s=status(e);return `<tr><td>${e.img?`<img class="th fl" src="${esc(e.img)}" alt="">`:""}<b>${esc(e.t)}</b><br><small class="mu">${esc(e.org)} · ${esc(e.city)}</small></td><td>${CAT[e.cat]}<br><small class="mu">${SC[e.scope]} · ${esc(e.mode)}</small></td><td>${fmt(e.start)}<br><small class="mu">آخر أجل: ${fmt(e.deadline)}</small></td><td><span class="tag ${s}">${ST[s]}</span></td><td style="white-space:nowrap"><button class="btn" data-a="edit" data-id="${e.id}">تعديل</button><button class="btn danger" data-a="del" data-id="${e.id}">${armed===e.id?"تأكيد الحذف":"حذف"}</button></td></tr>`}).join(""):`<tr><td colspan="5" class="ctr mu">لا توجد نتائج مطابقة.</td></tr>`}</table></div>`}</div>`}
+const field=(i,l,v,t,h,f)=>`<div${f?' class="full"':""}><label for="f-${i}">${l}${h?` <small>${h}</small>`:""}</label><input id="f-${i}" type="${t||"text"}" value="${esc(v)}"></div>`;
+const sel=(i,l,o,v)=>`<div><label for="f-${i}">${l}</label><select id="f-${i}"><option value="">اختر</option>${(Array.isArray(o)?o.map(k=>[k,k]):Object.keys(o).map(k=>[k,o[k]])).map(p=>`<option value="${p[0]}"${v===p[0]?" selected":""}>${p[1]}</option>`).join("")}</select></div>`;
+function form(){const e=draft||{};
+ return `<h2 class="pt">${editing!=null?"تعديل مؤتمر":"إضافة مؤتمر جديد"}</h2>${aiFilled?`<div class="ainote"><b>${ic("bulb")} ${afNote?"عُبّئت الاستمارة تلقائيًا من الإعلان.":"عبّأ المساعد الاستمارة لك."}</b> ${afNote?esc(afNote):"راجع كل حقل، أكمل الناقص، ثم اضغط حفظ. لم يُحفظ شيء بعد."}</div>`:""}${editing==null?`<div class="card"><h3 class="ch">${ic("bulb")}تعبئة تلقائية من الإعلان</h3><p class="mu" style="margin-top:0">الصق نص إعلان المؤتمر (من واتساب أو فيسبوك أو بريد) وسأستخرج منه العنوان والجهة والمدينة والتواريخ والرابط وأعبّئ الاستمارة. المعالجة تجري داخل متصفحك فقط، وتراجع كل حقل قبل الحفظ.</p><textarea id="af-t" rows="6" placeholder="الصق الإعلان هنا..." aria-label="نص الإعلان">${esc(afText)}</textarea><p style="margin:10px 0 0"><button class="btn pri" data-a="autofill">عبّئ الاستمارة</button></p></div>`:""}<div class="card"><div class="grid">${field("t","عنوان المؤتمر",e.t,"text","",1)+field("org","الجهة المنظمة",e.org)+field("city","المدينة",e.city)+field("country","الدولة",e.country,"text","(اتركها فارغة للمؤتمرات عبر الإنترنت)")+sel("scope","النطاق",SC,e.scope)+sel("cat","الصنف",CAT,e.cat)+sel("mode","نمط الحضور",MODES,e.mode)+field("lang","لغة المؤتمر",e.lang,"text","(مثال: العربية والفرنسية)")+field("opens","فتح التسجيل",e.opens,"date","(اختياري)")+field("deadline","آخر أجل للتسجيل",e.deadline,"date")+field("start","تاريخ البداية",e.start,"date")+field("end","تاريخ النهاية",e.end,"date","(اختياري)")}<div class="full"><label for="f-d">وصف قصير <small>(سطران تقريبًا)</small></label><textarea id="f-d" rows="3">${esc(e.d)}</textarea></div><div class="full"><label for="f-file">صورة المؤتمر <small>(اختيارية، تُصغَّر تلقائيًا إلى عرض 900 بكسل)</small></label><input id="f-file" type="file" accept="image/*">${e.img?`<div class="pv"><img src="${esc(e.img)}" alt="معاينة صورة المؤتمر"><button class="btn danger" type="button" data-a="rmimg">إزالة الصورة</button></div>`:""}</div>${field("link","رابط التسجيل الرسمي",e.link,"url","(اختياري)",1)}</div>${errs.length?`<ul class="err" role="alert">${errs.map(m=>`<li>• ${esc(m)}</li>`).join("")}</ul>`:""}<p style="margin:18px 0 0"><button class="btn pri" data-a="save">${editing!=null?"حفظ التعديلات":"إضافة المؤتمر"}</button><button class="btn" data-a="savesite" style="padding:10px 18px">حفظ وعرضه في الموقع ↗</button><a class="btn" href="#events" style="padding:10px 18px">إلغاء</a></p></div>`}
+function reqsCard(){
+  const tb=reqs.map(r=>{const d=r.details||{},x=v=>esc(v||"—");return `<tr><td><b>${x(r.name)}</b><br><small class="mu">${stamp(r.created_at)}</small></td><td><a href="mailto:${encodeURIComponent(r.email)}" dir="ltr">${x(r.email)}</a><br><a href="tel:${encodeURIComponent(r.phone||"")}" dir="ltr">${x(r.phone)}</a></td><td>${x(d.level)} · ${x(d.role)}<br><small class="mu">${x(d.major)} · ${x(d.inst)}</small><br><small class="mu">${x(d.birth)} · ${x(d.addr)}</small></td><td>${esc(secNames(d.secs)||"—")} <small class="mu">(${x(d.rate)})</small><br><small>${x(r.message)}</small></td><td><button class="btn danger" data-a="rqdel" data-id="${esc(r.id)}">${armed===r.id?"تأكيد الحذف":"حذف"}</button></td></tr>`}).join("");
+  return `<div class="card"><h3 class="ch">${ic("users")}طلبات الانضمام (${reqs.length})</h3><div class="tools"><button class="btn" data-a="reload">تحديث</button>${reqs.length?`<button class="btn" data-a="csv">تنزيل ملف Excel (CSV)</button>`:""}</div>${reqs.length?`<div class="wrap"><table><tr><th>الاسم</th><th>التواصل</th><th>الدراسة</th><th>المجتمعات والدافع</th><th></th></tr>${tb}</table></div>`:`<p class="ctr mu">لا توجد طلبات بعد. تظهر هنا الطلبات التي يرسلها الزوار من الموقع.</p>`}</div>`}
+function reg(){const l=events.filter(e=>["open","closing","soon"].includes(status(e))).sort((a,b)=>a.deadline<b.deadline?-1:1);
+ return `<h2 class="pt">التسجيلات</h2>${reqsCard()}<div class="card"><h3 class="ch">${ic("cal")}المؤتمرات المفتوحة للتسجيل</h3><p class="mu" style="margin-top:0">التسجيل في المؤتمر يتم عبر الرابط الرسمي لكل مؤتمر.</p>${l.length?`<div class="wrap"><table><tr><th>المؤتمر</th><th>يفتح</th><th>آخر أجل</th><th>الحالة</th><th></th></tr>${l.map(e=>{const s=status(e);return `<tr><td><b>${esc(e.t)}</b></td><td>${fmt(e.opens||e.deadline)}</td><td>${fmt(e.deadline)}</td><td><span class="tag ${s}">${ST[s]}</span></td><td>${e.link?`<a class="btn" href="${esc(e.link)}" target="_blank" rel="noopener">رابط التسجيل</a>`:"—"}</td></tr>`}).join("")}</table></div>`:emptyBox("لا توجد مؤتمرات مفتوحة للتسجيل","تظهر هنا المؤتمرات التي تسجيلها مفتوح أو يفتح قريبًا.")}</div>`}
+function sched(){const l=events.filter(e=>status(e)!=="past").sort((a,b)=>a.start<b.start?-1:1),g={};
+ l.forEach(e=>{const m=new Date(e.start+"T00:00:00").toLocaleDateString("ar-DZ-u-nu-latn",{month:"long",year:"numeric"});(g[m]=g[m]||[]).push(e)});
+ return `<h2 class="pt">المواعيد والجدول</h2>${l.length?Object.keys(g).map(m=>`<div class="card"><h3 class="ch">${ic("clock")}${m}</h3>${g[m].map(e=>`<div class="row"><b style="width:170px">${fmt(e.start)}${e.end&&e.end!==e.start?" – "+fmt(e.end):""}</b><div><b>${esc(e.t)}</b><small>${esc(e.city)} · ${esc(e.mode)}</small></div></div>`).join("")}</div>`).join(""):`<div class="card">${emptyBox("لا توجد مواعيد قادمة","تظهر هنا المؤتمرات القادمة مرتبة حسب الشهر.")}</div>`}`}
+function stats(){const mx=Math.max(1,events.length),by=(m,f)=>Object.keys(m).map(k=>[m[k],events.filter(e=>f(e)===k).length]),
+ blk=(t,r)=>`<div class="card"><h3 class="ch">${t}</h3>${r.map(([n,c])=>`<div class="bar"><span>${n}</span><span class="tk"><i style="width:${c/mx*100}%"></i></span><b>${c}</b></div>`).join("")}</div>`;
+ return `<h2 class="pt">الإحصائيات</h2>${events.length?`<div class="two">${blk("حسب الصنف",by(CAT,e=>e.cat))+blk("حسب النطاق",by(SC,e=>e.scope))+blk("حسب نمط الحضور",MODES.map(m=>[m,events.filter(e=>e.mode===m).length]))+blk("حسب الحالة",by(ST,status))}</div>`:`<div class="card">${emptyBox("لا توجد بيانات بعد","تظهر الإحصائيات بعد إضافة أول مؤتمر.")}</div>`}`}
+function settings(){const er=errs.length?`<ul class="err" role="alert">${errs.map(m=>`<li>• ${esc(m)}</li>`).join("")}</ul>`:"";
+  return `<h2 class="pt">إعدادات المنصة</h2><div class="card"><h3 class="ch">اسم المدير</h3><div class="tools" style="margin:0"><input id="nm" value="${esc(adm)}" aria-label="اسم المدير"><button class="btn pri" data-a="name">حفظ الاسم</button></div></div>
+<div class="card"><h3 class="ch">نسخة احتياطية من المؤتمرات</h3><textarea class="json" id="jo" readonly aria-label="محتوى events.json">${esc(out())}</textarea>${nimg()?`<p class="mu">ملاحظة: صور ${nimg()} من المؤتمرات محفوظة في القاعدة ولا تدخل في هذا الملف.</p>`:""}<p><button class="btn pri" data-a="dl">تنزيل events.json</button> <button class="btn" data-a="copy">نسخ المحتوى</button></p></div>
+<div class="card"><h3 class="ch">استيراد من events.json</h3><textarea class="json" id="inp" placeholder="الصق هنا محتوى events.json" aria-label="لصق JSON"></textarea>${er}<p style="margin:12px 0 0"><button class="btn pri" data-a="import">استيراد وإضافة إلى الحالي</button></p></div>`}
+function logv(){return `<h2 class="pt">سجل النشاطات</h2><div class="card">${log.length?log.map(l=>`<div class="lg"><span>${esc(l.t)}</span><small class="mu">${stamp(l.at)}</small></div>`).join(""):emptyBox("لا توجد نشاطات بعد","تُسجَّل هنا كل إضافة أو تعديل أو حذف تقوم به.")}</div>`}
+function render(){if(phase!=="in"){$("nav").innerHTML=`<button id="lo">${ic("out","flip")}<span>الخروج إلى الموقع</span></button>`;$("hd").innerHTML="";$("main").innerHTML=gate();return}nav();head();$("main").innerHTML=({home,ai:aiv,events:list,reg,sched,stats,settings,log:logv,edit:form})[view()]();const cbx=$("cb");if(cbx)cbx.scrollTop=cbx.scrollHeight;
+ const s=$("qs"),c=$("qc"),t=$("qt");
+ if(s)s.oninput=()=>{q.s=s.value;const p=s.selectionStart;render();const n=$("qs");n.focus();n.setSelectionRange(p,p)};
+ if(c)c.onchange=()=>{q.c=c.value;render()};if(t)t.onchange=()=>{q.t=t.value;render()}}
+const read=()=>{const o={};["t","org","city","country","scope","cat","mode","lang","opens","deadline","start","end","d","link"].forEach(k=>{const e=$("f-"+k);o[k]=e?e.value:""});o.img=(draft&&draft.img)||"";return o};
+document.addEventListener("click",async e=>{
+ const lk=e.target.closest('a[href^="#"]');if(lk){e.preventDefault();location.hash=lk.getAttribute("href")}
+ if(e.target.closest("#th")){const d=document.documentElement;d.dataset.theme=dark()?"light":"dark";render();return}
+ if(e.target.closest("#bl")){const n=cnt("closing");toast(n?`${n} من المؤتمرات آخر أجل التسجيل فيها خلال 7 أيام`:"لا توجد تنبيهات جديدة");return}
+ if(e.target.closest("#lo")){toSite();return}
+ if(e.target.closest("[data-new]")){editing=null;draft=null;errs=[];aiFilled=false;afText="";afNote=""}
+ const b=e.target.closest("button[data-a]");if(!b)return;const a=b.dataset.a,id=+b.dataset.id;
+ if(a==="edit"){editing=id;errs=[];draft={...events.find(x=>x.id===id)};location.hash="#edit";return}
+  if(a==="retry"){load();return}
+  if(a==="logout"){drop();events=[];reqs=[];phase="out";gateMsg="";render();return}
+  if(a==="reload"){try{await loadReqs();render();toast("تم التحديث")}catch(x){fail(x)}return}
+  if(a==="csv"){csv();return}
+  if(a==="nomove"){sv("minbar.admin.moved",true);render();return}
+  if(a==="move"){if(saving)return;saving=true;b.disabled=true;try{await move()}catch(x){fail(x)}saving=false;render();return}
+  if(a==="rqdel"){const rid=b.dataset.id;if(armed!==rid){armed=rid;clearTimeout(render.t);render.t=setTimeout(()=>{armed=null;render()},3000);render();return}armed=null;
+   try{must(await rpc("admin_request_delete",{rid}));reqs=reqs.filter(x=>x.id!==rid);note("del","حُذف طلب انضمام");toast("تم حذف الطلب")}catch(x){fail(x)}render();return}
+  if(a==="del"){if(armed!==id){armed=id;clearTimeout(render.t);render.t=setTimeout(()=>{armed=null;render()},3000);render();return}armed=null;const ev=events.find(x=>x.id===id);
+   try{must(await rpc("admin_event_delete",{eid:id}));events=events.filter(x=>x.id!==id);note("del","حُذف: "+(ev?ev.t:""));toast("تم حذف المؤتمر")}catch(x){fail(x)}render();return}
+  if(a==="save"||a==="savesite"){if(saving)return;const o=read();if(!o.opens&&isD(o.deadline))o.opens=today()<o.deadline?today():o.deadline;errs=validate(o);if(errs.length){draft=o;render();return}
+   const eid=editing;saving=true;b.disabled=true;
+   try{if(eid!=null){o.id=eid;must(await rpc("admin_event_update",{eid,d:noId(clean(o))}));events=events.map(x=>x.id===eid?clean(o):x);note("edit","عُدّل: "+o.t.trim())}
+     else{const c=clean(o),r=must(await rpc("admin_event_insert",{rws:[noId(c)]}));events.push({...c,id:r[0].id});note("add","أُضيف: "+o.t.trim())}}
+   catch(x){saving=false;draft=o;if(x&&x.status===401){fail(x);return}errs=["لم يُحفظ: "+why(x)];render();return}
+   saving=false;if(a==="savesite"&&parent!==window){parent.postMessage("minbar-close","*");return}
+   const pastEv=(o.end||o.start)<today();toast(pastEv?"تم الحفظ، لكن تاريخ هذا المؤتمر مضى فسيظهر في الأرشيف لا في الفعاليات القادمة":(eid!=null?"تم حفظ التعديلات":"تمت إضافة المؤتمر"));editing=null;draft=null;errs=[];location.hash="#events";return}
+ if(a==="autofill"){const tx=$("af-t"),txt=tx?tx.value:"";afText=txt;if(txt.trim().length<15){toast("الصق نص الإعلان أولًا");return}
+  const r=autoParse(txt);if(r.empty||!Object.keys(r.f).length){toast("لم أعثر على بيانات مؤتمر في هذا النص");return}
+  const o={...read()};Object.keys(r.f).forEach(k=>{o[k]=r.f[k]});draft=o;errs=[];aiFilled=true;
+  afNote="راجع كل حقل ثم اضغط حفظ. لم يُحفظ شيء بعد."+(r.missing.length?" لم أجد: "+r.missing.join("، ")+".":"")+r.notes.map(n=>" "+n+".").join("");render();return}
+ if(a==="goadd"){editing=null;draft=null;errs=[];aiFilled=false;afText="";afNote="";location.hash="#edit";return}
+ if(a==="rmimg"){draft={...read(),img:""};render();return}
+ if(a==="name"){const v=$("nm").value.trim();if(v){adm=v;sv(K.n,v);head();toast("تم حفظ الاسم")}return}
+ if(a==="prev"){toSite();return}
+ if(a==="dl"){if(!events.length){toast("لا توجد مؤتمرات لتصديرها");return}const u=URL.createObjectURL(new Blob([out()],{type:"application/json"})),l=document.createElement("a");l.href=u;l.download="events.json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1e3);toast("تم تنزيل events.json");return}
+ if(a==="copy"){const t=$("jo");t.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}toast(ok?"تم نسخ المحتوى":"حدّد النص وانسخه يدويًا");return}
+ if(a==="import"){let arr;errs=[];try{arr=JSON.parse($("inp").value.trim())}catch(x){errs=["المحتوى ليس JSON صالحًا"];render();return}
+  if(!Array.isArray(arr)){errs=["الملف يجب أن يكون مصفوفة []"];render();return}
+  arr.forEach((x,i)=>{if(!x||typeof x!=="object"){errs.push(`العنصر ${i+1} ليس كائنًا`);return}validate(x).forEach(m=>errs.push(`العنصر ${i+1}: ${m}`))});
+  if(errs.length){render();return}if(!arr.length){toast("الملف فارغ");return}try{events=events.concat(toEvents(must(await rpc("admin_event_insert",{rws:arr.map(x=>noId(clean(x)))}))));note("imp",`استُورد ${arr.length} من المؤتمرات`);toast(`تم استيراد ${arr.length} من المؤتمرات`);location.hash="#events"}catch(x){fail(x)}}});
+const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const i=new Image();i.onerror=no;i.onload=()=>{const s=Math.min(1,900/i.width),c=document.createElement("canvas");c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.78))};i.src=r.result};r.readAsDataURL(f)});
+document.addEventListener("change",async e=>{if(e.target.id!=="f-file")return;const f=e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast("اختر ملف صورة");return}try{draft={...read(),img:await shrink(f)};render()}catch(x){toast("تعذّر قراءة الصورة")}});
+addEventListener("hashchange",()=>{if(view()!=="edit"){editing=null;errs=[];draft=null;aiFilled=false;afText="";afNote=""}render();if(view()==="reg"&&phase==="in")loadReqs().then(()=>{if(view()==="reg")render()},fail)});
+
+/* ===== المساعد الذكي ===== */
+const AIK="minbar.ai.key",AIM="minbar.ai.model";let chat=[],busy=false,aiFilled=false,aiErr="",afText="",afNote="";
+const aiKey=()=>{const k=ld(AIK,"");return typeof k==="string"?k:""},isA=k=>/^sk-ant-/.test(k),aiModel=()=>{const m=ld(AIM,"");return typeof m==="string"&&m?m:(isA(aiKey())?"claude-sonnet-5-5":"gemini-2.5-flash")};
+async function callAI(){const k=aiKey();if(isA(k)){const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:aiModel(),max_tokens:1500,system:sysPrompt(),tools:[FORM_TOOL],messages:chat})});if(!r.ok)throw r.status;return(await r.json()).content}
+ const cs=chat.map(m=>typeof m.content==="string"?{role:"user",parts:[{text:m.content}]}:m.role==="assistant"?{role:"model",parts:m.content.map(c=>c.type==="tool_use"?{functionCall:{name:c.name,args:c.input}}:{text:c.text||""})}:{role:"user",parts:m.content.map(c=>({functionResponse:{name:"fill_event_form",response:{result:c.content}}}))});
+ const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(aiModel())+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":k},body:JSON.stringify({systemInstruction:{parts:[{text:sysPrompt()}]},contents:cs,tools:[{functionDeclarations:[{name:FORM_TOOL.name,description:FORM_TOOL.description,parameters:FORM_TOOL.input_schema}]}]})});if(!r.ok)throw r.status;const j=await r.json(),pt=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];if(!pt.length)throw 0;let n=0;return pt.map(x=>x.functionCall?{type:"tool_use",id:"fc"+Date.now()+(n++),name:x.functionCall.name,input:x.functionCall.args||{}}:{type:"text",text:x.text||""}).filter(c=>c.type==="tool_use"||c.text)}
+
+const FORM_TOOL={name:"fill_event_form",description:"يعبّئ استمارة إضافة مؤتمر في لوحة الإدارة بالمعلومات المذكورة فقط. لا يحفظ شيئًا: المدير يراجع ثم يضغط حفظ بنفسه. لا تخترع معلومات غير مذكورة؛ اترك الحقل فارغًا.",input_schema:{type:"object",properties:{t:{type:"string",description:"عنوان المؤتمر"},org:{type:"string",description:"الجهة المنظمة"},city:{type:"string"},country:{type:"string",description:"الدولة (اختياري، للمؤتمرات الدولية)"},scope:{type:"string",enum:["dz","intl"],description:"dz = الجزائر، intl = دولي"},cat:{type:"string",enum:["sci","uni","pro","work"],description:"sci علمي وطبي، uni جامعي، pro مهني وريادة، work ورشة وتدريب"},mode:{type:"string",enum:["حضوري","عن بعد","مختلط"]},lang:{type:"string",description:"لغة المؤتمر مثل العربية أو الإنجليزية"},opens:{type:"string",description:"تاريخ فتح التسجيل YYYY-MM-DD"},deadline:{type:"string",description:"آخر أجل للتسجيل YYYY-MM-DD"},start:{type:"string",description:"تاريخ البداية YYYY-MM-DD"},end:{type:"string",description:"تاريخ النهاية YYYY-MM-DD"},d:{type:"string",description:"وصف مختصر بالعربية، حتى 300 حرف"},link:{type:"string",description:"رابط التسجيل الرسمي http/https"}},required:["t"]}};
+const sumLocal=()=>{const c=k=>cnt(k),nx=upc().sort((a,b)=>a.start<b.start?-1:1)[0],lg=log.slice(0,6);
+ return `**ملخص الوضع الآن**\n• عدد المؤتمرات: ${events.length}\n• التسجيل مفتوح: ${c(["open","closing"])} (منها آخر أجل قريب: ${c("closing")})\n• يفتح قريبًا: ${c("soon")} • انتهى التسجيل: ${c("closed")} • انتهت: ${c("past")}\n• أقرب مؤتمر: ${nx?nx.t+" بتاريخ "+fmt(nx.start):"لا يوجد"}\n\n**آخر ما حدث**\n${lg.length?lg.map(l=>"• "+l.t+" ("+stamp(l.at)+")").join("\n"):"• لا توجد نشاطات بعد"}`};
+const HOWADD="**لإضافة مؤتمر:**\n1. اضغط «إضافة مؤتمر جديد»، ثم الصق نص الإعلان في بطاقة «تعبئة تلقائية من الإعلان» واضغط «عبّئ الاستمارة».\n2. تأكد من العنوان والجهة والمدينة والتواريخ (آخر أجل التسجيل وتاريخ البداية إجباريان).\n3. اضغط «إضافة المؤتمر»، فيُحفظ في قاعدة البيانات ويظهر للزوار مباشرة من أي جهاز.";
+const HOWPUB="**كيف يراه الزوار؟**\nما تحفظه في اللوحة يُخزَّن في قاعدة البيانات ويظهر للزوار مباشرة من أي جهاز. إذا كان الموقع مفتوحًا عندهم، يكفي تحديث الصفحة.";
+const LOCALQ={how:()=>HOWADD,pub:()=>HOWPUB,sum:sumLocal};
+const sysPrompt=()=>{const ev=events.slice(0,60).map(e=>`#${e.id} ${e.t} | ${e.city} | تسجيل حتى ${e.deadline} | يبدأ ${e.start} | ${ST[status(e)]}`).join("\n")||"لا توجد مؤتمرات";
+ return `أنت مساعد داخل لوحة إدارة موقع «منبر» (منصة مؤتمرات وملتقيات في الجزائر والعالم). من يستعمل اللوحة مدير غير تقني ويعرف القليل، فاشرح له بعربية بسيطة وقصيرة وخطوات مرقمة، بلا مصطلحات برمجية.
+اليوم: ${today()}. اسم المدير: ${adm}.
+أقسام اللوحة: الرئيسية، المساعد الذكي، إدارة المؤتمرات (قائمة وتعديل وحذف)، التسجيلات، المواعيد، الإحصائيات، إعدادات المنصة (اسم المدير، نسخة احتياطية events.json، استيراد). طلبات انضمام الزوار تظهر في «التسجيلات». الحفظ يظهر للزوار مباشرة، سجل النشاطات.
+قواعد المؤتمر: العنوان والجهة والمدينة ولغة المؤتمر والوصف والنطاق (dz/intl) والصنف (sci/uni/pro/work) ونمط الحضور وآخر أجل التسجيل وتاريخ البداية كلها إجبارية. التواريخ YYYY-MM-DD. تاريخ فتح التسجيل لا يتأخر عن آخر الأجل، والنهاية لا تسبق البداية. الرابط يبدأ بـ http أو https.
+إذا أعطاك المدير نص إعلان أو معلومات عن مؤتمر فاستدعِ الأداة fill_event_form بما هو مذكور فقط، ثم أخبره بوضوح بما عبّأته وما الناقص ليسأله منه. لا تخترع تواريخ أو روابط. التاريخ الناقص السنة افترض أقرب سنة قادمة وانبّه. أنت لا تحفظ ولا تحذف ولا تنشر: المدير هو من يضغط الأزرار.
+عند طلب تلخيص ما حدث استعمل المعطيات التالية.
+المؤتمرات الحالية:
+${ev}
+سجل النشاطات (الأحدث أولًا):
+${log.slice(0,25).map(l=>`${stamp(l.at)} ${l.t}`).join("\n")||"لا يوجد"}`};
+/*AUTOFILL-START*/
+const AF_M=[["جانفي","يناير","janvier","january","jan"],["فيفري","فبراير","fevrier","february","feb"],["مارس","mars","march","mar"],["افريل","ابريل","avril","april","apr"],["ماي","مايو","mai","may"],["جوان","يونيو","يونيه","juin","june","jun"],["جويلية","يوليو","يوليوز","juillet","july","jul"],["اوت","اغسطس","aout","august","aug"],["سبتمبر","septembre","september","sept","sep"],["اكتوبر","octobre","october","oct"],["نوفمبر","novembre","november","nov"],["ديسمبر","decembre","december","dec"]];
+const AF_MS=(()=>{const a=[];AF_M.forEach((l,i)=>l.forEach(n=>a.push([n,i+1])));return a.sort((x,y)=>y[0].length-x[0].length)})();
+const AF_MRE=AF_MS.map(x=>x[0]).join("|"),AF_MAP=Object.fromEntries(AF_MS);
+const AF_DZ=[["الجزائر العاصمة",["الجزائر العاصمه","الجزائر العاصمة","alger","algiers"]],["وهران",["وهران","oran"]],["قسنطينة",["قسنطينه","قسنطينة","constantine"]],["عنابة",["عنابه","عنابة","annaba"]],["باتنة",["باتنه","باتنة","batna"]],["سطيف",["سطيف","setif"]],["سيدي بلعباس",["سيدي بلعباس","sidi bel abbes"]],["بسكرة",["بسكره","بسكرة","biskra"]],["تلمسان",["تلمسان","tlemcen"]],["بجاية",["بجايه","بجاية","bejaia"]],["تيزي وزو",["تيزي وزو","tizi ouzou","tizi-ouzou"]],["جيجل",["جيجل","jijel"]],["سكيكدة",["سكيكده","سكيكدة","skikda"]],["ورقلة",["ورقله","ورقلة","ouargla"]],["غرداية",["غرداية","غردايه","ghardaia"]],["بشار",["بشار","bechar"]],["الأغواط",["الاغواط","laghouat"]],["مستغانم",["مستغانم","mostaganem"]],["البليدة",["البليده","البليدة","blida"]],["بومرداس",["بومرداس","boumerdes"]],["تيبازة",["تيبازه","تيبازة","tipaza"]],["المدية",["المديه","المدية","medea"]],["الشلف",["الشلف","chlef"]],["معسكر",["معسكر","mascara"]],["المسيلة",["المسيله","المسيلة","msila","m'sila"]],["برج بوعريريج",["برج بوعريريج","bordj bou arreridj"]],["الوادي",["الوادي","el oued"]],["أدرار",["ادرار","adrar"]],["تمنراست",["تمنراست","tamanrasset"]],["سعيدة",["سعيده","سعيدة","saida"]],["تيارت",["تيارت","tiaret"]],["الجلفة",["الجلفه","الجلفة","djelfa"]],["خنشلة",["خنشله","خنشلة","khenchela"]],["أم البواقي",["ام البواقي","oum el bouaghi"]],["تبسة",["تبسه","تبسة","tebessa"]],["قالمة",["قالمه","قالمة","guelma"]],["سوق أهراس",["سوق اهراس","souk ahras"]],["الطارف",["الطارف","el tarf"]],["ميلة",["ميله","ميلة","mila"]],["عين الدفلى",["عين الدفلى","عين الدفلي","ain defla"]],["عين تموشنت",["عين تموشنت","ain temouchent"]],["غليزان",["غليزان","relizane"]],["النعامة",["النعامه","النعامة","naama"]],["البيض",["البيض","el bayadh"]],["إليزي",["اليزي","illizi"]],["تندوف",["تندوف","tindouf"]],["تيسمسيلت",["تيسمسيلت","tissemsilt"]],["البويرة",["البويره","البويرة","bouira"]],["تقرت",["تقرت","touggourt"]],["جانت",["جانت","djanet"]],["المنيعة",["المنيعه","المنيعة","el meniaa"]]];
+const AF_FC=[["القاهرة","مصر",["القاهره","القاهرة","cairo","le caire"]],["الإسكندرية","مصر",["الاسكندريه","الاسكندرية","alexandria","alexandrie"]],["تونس","تونس",["تونس","tunis"]],["سوسة","تونس",["سوسه","سوسة","sousse"]],["الحمامات","تونس",["الحمامات","hammamet"]],["الرباط","المغرب",["الرباط","rabat"]],["الدار البيضاء","المغرب",["الدار البيضاء","casablanca"]],["مراكش","المغرب",["مراكش","marrakech"]],["طنجة","المغرب",["طنجه","طنجة","tanger","tangier"]],["فاس","المغرب",["فاس","fes","fez"]],["الرياض","السعودية",["الرياض","riyadh"]],["جدة","السعودية",["جده","جدة","jeddah"]],["مكة المكرمة","السعودية",["مكه المكرمه","مكة المكرمة","mecca","makkah"]],["دبي","الإمارات",["دبي","dubai"]],["أبوظبي","الإمارات",["ابوظبي","ابو ظبي","abu dhabi"]],["الشارقة","الإمارات",["الشارقه","الشارقة","sharjah"]],["الدوحة","قطر",["الدوحه","الدوحة","doha"]],["إسطنبول","تركيا",["اسطنبول","istanbul"]],["أنقرة","تركيا",["انقره","انقرة","ankara"]],["عمّان","الأردن",["amman"]],["بيروت","لبنان",["بيروت","beirut"]],["بغداد","العراق",["بغداد","baghdad"]],["دمشق","سوريا",["دمشق","damascus"]],["الكويت","الكويت",["الكويت","kuwait"]],["مسقط","سلطنة عمان",["مسقط","muscat"]],["المنامة","البحرين",["المنامه","المنامة","manama"]],["باريس","فرنسا",["باريس","paris"]],["ليون","فرنسا",["lyon"]],["مرسيليا","فرنسا",["marseille"]],["لندن","بريطانيا",["لندن","london"]],["برلين","ألمانيا",["برلين","berlin"]],["مدريد","إسبانيا",["مدريد","madrid"]],["برشلونة","إسبانيا",["برشلونه","برشلونة","barcelona"]],["روما","إيطاليا",["روما","rome"]],["بروكسل","بلجيكا",["بروكسل","brussels","bruxelles"]],["جنيف","سويسرا",["جنيف","geneva","geneve"]],["مونتريال","كندا",["مونتريال","montreal"]],["تورونتو","كندا",["تورونتو","toronto"]],["نيويورك","الولايات المتحدة",["نيويورك","new york"]],["واشنطن","الولايات المتحدة",["واشنطن","washington"]],["كوالالمبور","ماليزيا",["كوالالمبور","kuala lumpur"]],["سنغافورة","سنغافورة",["سنغافوره","سنغافورة","singapore"]],["طوكيو","اليابان",["طوكيو","tokyo"]],["بكين","الصين",["بكين","beijing"]],["موسكو","روسيا",["موسكو","moscow"]]];
+const AF_CO=[["مصر",["مصر","egypt","egypte"]],["تونس",["tunisie","tunisia"]],["المغرب",["المغرب","maroc","morocco"]],["السعودية",["السعوديه","السعودية","saudi","arabie saoudite"]],["الإمارات",["الامارات","emirates","emirats"]],["قطر",["قطر","qatar"]],["تركيا",["تركيا","turkey","turquie"]],["الأردن",["الاردن","jordan","jordanie"]],["لبنان",["لبنان","lebanon","liban"]],["العراق",["العراق","iraq","irak"]],["سوريا",["سوريا","syria","syrie"]],["ليبيا",["ليبيا","libya","libye"]],["موريتانيا",["موريتانيا","mauritania","mauritanie"]],["فرنسا",["فرنسا","france"]],["بريطانيا",["بريطانيا","united kingdom","royaume-uni","royaume uni"]],["ألمانيا",["المانيا","germany","allemagne"]],["إسبانيا",["اسبانيا","spain","espagne"]],["إيطاليا",["ايطاليا","italy","italie"]],["كندا",["كندا","canada"]],["الولايات المتحدة",["الولايات المتحده","الولايات المتحدة","امريكا","usa","united states","etats-unis","etats unis"]],["ماليزيا",["ماليزيا","malaysia","malaisie"]],["إندونيسيا",["اندونيسيا","indonesia","indonesie"]],["اليابان",["اليابان","japan","japon"]],["الصين",["الصين","china","chine"]],["روسيا",["روسيا","russia","russie"]]];
+const AF_L=[["العربية",["العربيه","العربية","arabic","arabe"]],["الإنجليزية",["الانجليزيه","الانجليزية","english","anglais"]],["الفرنسية",["الفرنسيه","الفرنسية","french","francais"]]];
+const AF_KW="المؤتمر|الموتمر|مؤتمر|الملتقى|ملتقى|الملتقي|الندوة|الندوه|ندوة|ندوه|اليوم الدراسي|يوم دراسي|الايام الدراسيه|الايام الدراسية|ايام دراسيه|ايام دراسية|الورشة|الورشه|ورشة|ورشه|الدورة التدريبية|الدوره التدريبيه|دورة تدريبية|دوره تدريبيه|المنتدى|منتدى|الملتقى|conference|colloque|congres|seminaire|symposium|workshop|forum|summit|journee d'etude|journees d'etude|journee|atelier|webinar|webinaire|masterclass|summer school|bootcamp";
+const afEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const afFold=t=>String(t==null?"":t).replace(/[أإآٱ]/g,"ا").replace(/[éèêë]/gi,"e").replace(/[àâä]/gi,"a").replace(/[ûùü]/gi,"u").replace(/[ôö]/gi,"o").replace(/[îï]/gi,"i").replace(/ç/gi,"c").replace(/ة/g,"ه").replace(/[A-Z]/g,c=>c.toLowerCase());
+const afIso=(y,m,d)=>y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+const afOk=(y,m,d)=>{const t=new Date(Date.UTC(y,m-1,d));return t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d};
+const afWord=al=>new RegExp(String.raw`(?<![\p{L}\p{N}])[بلوف]?(?:ال)?(?:${al.map(a=>afEsc(afFold(a))).join("|")})(?![\p{L}\p{N}])`,"u");
+const afPos=(F,al)=>{const m=afWord(al).exec(F);return m?m.index:-1};
+const afLangName=(s)=>{const f=afFold(s),o=[];AF_L.forEach(l=>{if(afPos(f,l[1])>=0)o.push(l[0])});return o.length?o.join(" و"):""};
+
+function afDates(F){
+ const M="(?:"+AF_MRE+")",res=[];
+ const push=(m,a,b)=>{if(a&&afOk(a.y||2000,a.m,a.d)&&(!b||afOk(b.y||2000,b.m,b.d)))res.push({s:m.index,e:m.index+m[0].length,a,b:b||null})};
+ let m,re;
+ re=/(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)/g;while((m=re.exec(F)))push(m,{y:+m[1],m:+m[2],d:+m[3]});
+ re=new RegExp(String.raw`(?<!\d)(\d{1,2})\s*(?:-|–|—|الى|حتى|au|to|و)\s*(\d{1,2})\s*[\/.]\s*(\d{1,2})\s*[\/.]\s*(\d{4})(?!\d)`,"gu");
+ while((m=re.exec(F)))push(m,{y:+m[4],m:+m[3],d:+m[1]},{y:+m[4],m:+m[3],d:+m[2]});
+ re=/(?<!\d)(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{4})(?!\d)/g;
+ while((m=re.exec(F)))push(m,{y:+m[3],m:+m[2],d:+m[1]});
+ re=new RegExp(String.raw`(?<!\d)(\d{1,2})(?!\d)(?:\s*(?:st|nd|rd|th|er)(?![\p{L}]))?(?:\s*(?:و|-|–|—|الى|حتى|au|to|et|&)\s*(\d{1,2})(?!\d))?\s*(?:من\s+)?(?:شهر\s+|de\s+|of\s+)?(${M})(?![\p{L}])\.?(?:\s*,?\s*(\d{4})(?!\d))?`,"gu");
+ while((m=re.exec(F))){const mo=AF_MAP[m[3]],y=m[4]?+m[4]:0;push(m,{y,m:mo,d:+m[1]},m[2]?{y,m:mo,d:+m[2]}:null)}
+ re=new RegExp(String.raw`(?<![\p{L}])(${M})(?![\p{L}])\.?\s*(\d{1,2})(?!\d)(?:st|nd|rd|th)?(?:\s*(?:-|–|—|to|الى)\s*(\d{1,2})(?!\d)(?:st|nd|rd|th)?)?(?:\s*,?\s*(\d{4})(?!\d))?`,"gu");
+ while((m=re.exec(F))){const mo=AF_MAP[m[1]],y=m[4]?+m[4]:0;push(m,{y,m:mo,d:+m[2]},m[3]?{y,m:mo,d:+m[3]}:null)}
+ res.sort((x,y)=>x.s-y.s||y.e-x.e);
+ const out=[];let last=-1;res.forEach(r=>{if(r.s>=last){out.push(r);last=r.e}});
+ for(let i=0;i<out.length-1;i++){const a=out[i],b=out[i+1];
+  if(!a.b&&!b.b&&/^\s*(?:الى|حتى|au|to|-|–|—|until|through)\s*$/.test(F.slice(a.e,b.s))){a.b=b.a;a.e=b.e;out.splice(i+1,1)}}
+ return out;
+}
+
+function autoParse(raw,now){
+ now=now||new Date();
+ const T=String(raw||"").replace(/[\u064B-\u0652\u0640\u200e\u200f\u202a-\u202e\ufeff]/g,"").replace(/\u00a0/g," ").replace(/\r/g,"")
+  .replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c));
+ const F=afFold(T),f={},notes=[];let assumed=false;
+ if(!T.trim())return{f,missing:[],notes,assumed};
+ const todayIso=afIso(now.getFullYear(),now.getMonth()+1,now.getDate());
+ const lines=[];let p=0;T.split("\n").forEach(l=>{lines.push({t:l,f:F.slice(p,p+l.length),s:p,e:p+l.length});p+=l.length+1});
+ const strip=s=>s.trim().replace(/^[^\p{L}\p{N}«“"(\[]+/u,"").replace(/[^\p{L}\p{N}»”"'.)\]!؟?]+$/u,"").trim();
+ const lineAt=i=>lines.findIndex(l=>i>=l.s&&i<=l.e);
+
+ /* ---- التواريخ ---- */
+ const ds=afDates(F);
+ ds.forEach(r=>{
+  let a=r.a,b=r.b;
+  const ny=!a.y;
+  if(ny){let y=now.getFullYear();if(afIso(y,a.m,a.d)<todayIso)y++;a.y=y;if(b)b.y=y;assumed=true}
+  else if(b&&!b.y)b.y=a.y;
+  if(b&&b.y&&afIso(b.y,b.m,b.d)<afIso(a.y,a.m,a.d))b.y=a.y+1;
+  r.iso=afIso(a.y,a.m,a.d);r.iso2=b?afIso(b.y,b.m,b.d):"";r.ny=ny;
+  const li=lineAt(r.s),ln=lines[li];let ctx=F.slice(Math.max(ln.s,r.s-55),r.s);
+  if(ctx.trim().length<4&&li>0){let k=li-1;while(k>0&&!lines[k].f.trim())k--;ctx=lines[k].f.slice(-55)+" "+ctx}
+  const open=/((فتح|بدايه|بدء|انطلاق|افتتاح)\s*(باب\s*)?(ال)?(تسجيل|اسماء)|registration\s*(opens|starts|open)|opening\s*(of\s*)?registration|ouverture\s*des\s*inscriptions|debut\s*des\s*inscriptions|opens)/.test(ctx);
+  const dl=/(اخر\s*(اجل|ميعاد|موعد|تاريخ|يوم|مهله)|الاجل\s*الاخير|(^|\s)قبل(\s|$)|حتى|لغايه|غايه|deadline|date\s*limite|last\s*(date|day)|avant\s*le|au\s*plus\s*tard|closing|before|until|no\s*later|cloture|اجل)/.test(ctx);
+  const sub=/(ملخص|abstract|resume|submission|soumission|ارسال|مداخل|full\s*paper|paper)/.test(ctx),reg=/(تسجيل|inscription|registration|مشاركه|participation)/.test(ctx);
+  r.kind=open?"open":dl?(reg?"dlreg":sub?"dlsub":"dl"):"event";
+ });
+ const first=k=>ds.find(r=>r.kind===k);
+ const ev=ds.filter(r=>r.kind==="event");
+ const evR=ev.find(r=>r.iso2)||ev[0];
+ if(evR){f.start=evR.iso;if(evR.iso2)f.end=evR.iso2}
+ const dlr=first("dlreg")||first("dl")||first("dlsub");
+ if(dlr){f.deadline=dlr.iso;if(dlr.kind==="dlsub")notes.push("آخر أجل أُخذ من موعد إرسال الملخصات، تأكد أنه موعد التسجيل")}
+ const opr=first("open");if(opr)f.opens=opr.iso;
+ if(f.deadline&&f.start&&f.deadline>(f.end||f.start)){delete f.deadline;notes.push("تاريخ آخر أجل بعد المؤتمر فتجاهلته")}
+ if(f.opens&&f.deadline&&f.opens>f.deadline)delete f.opens;
+ if(assumed)notes.push("بعض التواريخ بلا سنة فافترضت أقرب سنة قادمة");
+
+ /* ---- الرابط ---- */
+ const urls=[];let um;const ure=/(?:https?:\/\/|www\.)[^\s"'<>«»()\[\]،]+/gi;
+ while((um=ure.exec(T))){let u=um[0].replace(/[.,;:!؟،)\]]+$/,"");if(/^www\./i.test(u))u="https://"+u;urls.push({u,i:um.index})}
+ if(urls.length){const pr=urls.find(x=>/(تسجيل|register|registration|inscription|رابط|lien|link|form|استماره|استمارة)/.test(F.slice(Math.max(0,x.i-60),x.i)))||urls[0];f.link=pr.u}
+
+ /* ---- النمط ---- */
+ const onl=/(عن بعد|عبر الانترنت|عبر زوم|عبر الشبكه|online|zoom|google meet|webinar|webinaire|visioconf|en ligne|a distance)/.test(F),
+  hyb=/(مختلط|hybrid|hybride)/.test(F),inp=/(حضوري|حضوريا|presentiel|in-person|on-site|sur place)/.test(F);
+ if(hyb||(onl&&inp))f.mode="مختلط";else if(onl)f.mode="عن بعد";
+
+ /* ---- المدينة والنطاق والدولة ---- */
+ const locLine=lines.find(l=>/^[^\p{L}\p{N}]*(المكان|مكان\s*(الانعقاد|الاقامه|التنظيم)|المدينه|مقر|lieu|location|venue|city|ville|adresse|address)/u.test(l.f.trim()));
+ const scan=(txt)=>{let best=null;
+  AF_DZ.forEach(c=>{const i=afPos(txt,c[1]);if(i>=0&&(!best||i<best.i))best={i,city:c[0],co:"الجزائر",dz:true}});
+  AF_FC.forEach(c=>{const i=afPos(txt,c[2]);if(i>=0&&(!best||i<best.i))best={i,city:c[0],co:c[1],dz:false}});
+  return best};
+ let loc=(locLine&&scan(locLine.f))||scan(F);
+ let country="",scope="";
+ if(loc){f.city=loc.city;country=loc.co;scope=loc.dz?"dz":"intl"}
+ else{
+  for(const c of AF_CO){if(afPos(F,c[1])>=0){country=c[0];scope="intl";break}}
+  if(!country&&afPos(F,["الجزائر","algerie","algeria"])>=0){country="الجزائر";scope="dz"}
+ }
+ if(onl&&!hyb&&!inp&&!loc){f.city="عبر الإنترنت"}
+ if(country)f.country=country;
+ if(!scope){if(/(وطني|الوطني|nationale?)(?![\p{L}])/u.test(F))scope="dz";else if(/(دولي|الدولي|international)/.test(F))scope="intl"}
+ if(scope)f.scope=scope;
+ if(!f.mode&&(loc||inp))f.mode="حضوري";
+
+ /* ---- اللغة ---- */
+ const ll=lines.find(l=>/^[^\p{L}\p{N}]*(لغه|لغات|langues?|languages?)(\s*(المؤتمر|العمل|الملتقى|الندوه))?\s*[:：\-–]/u.test(l.f.trim()));
+ let lg=ll?afLangName(ll.t):"";
+ if(!lg)lg=afLangName(T.split("\n").filter(l=>!/^https?:/i.test(l.trim())).join("\n"));
+ if(!lg){const ar=(T.match(/[\u0600-\u06FF]/g)||[]).length,la=(T.match(/[A-Za-z]/g)||[]).length;
+  if(ar>la)lg="العربية";else if(la>20)lg=(T.match(/(?<![\p{L}])(le|la|les|des|du|pour|et|une?|dans|sur|de|au|aux|par)(?![\p{L}])/giu)||[]).length>=3?"الفرنسية":"الإنجليزية"}
+ if(lg)f.lang=lg;
+
+ /* ---- العنوان والجهة ---- */
+ const kwRe=new RegExp(String.raw`(?<![\p{L}])(?:ال)?(?:${AF_KW})`,"u");
+ const dateStarts=ds.map(r=>r.s);
+ const cutDate=(lnObj,from)=>{const c=dateStarts.filter(s=>s>=lnObj.s+from&&s<=lnObj.e);return c.length?Math.min(...c)-lnObj.s:lnObj.t.length};
+ const tail=/(\s+(?:يومي|يوم|ايام|بتاريخ|في|من|ب|le|du|on|from|the|aura lieu|has|will|se tiendra|سيقام|سينعقد|ينعقد|يقام|هذا|خلال|بمدينه|بمدينة|بقاعه|بقاعة|بجامعه|بجامعة|à|at|in))+\s*$/i;
+ let titleLine=-1,orgFromTitle="";
+ const lab=lines.findIndex(l=>/^[^\p{L}\p{N}]*(عنوان(\s*(المؤتمر|الملتقى|الندوه|الفعاليه|اليوم الدراسي|الورشه))?|الموضوع|title|titre|intitule|theme)\s*[:：\-–]\s*\S/u.test(l.f.trim()));
+ let tk=false;
+ if(lab>=0){f.t=strip(lines[lab].t.replace(/^[^:：\-–]*[:：\-–]\s*/,"")).slice(0,200);titleLine=lab;tk=true}
+ else{
+  for(let i=0;i<lines.length;i++){
+   const l=lines[i],cs=strip(l.t);if(cs.length<10||/^https?:/i.test(cs))continue;
+   if(!kwRe.test(l.f))continue;
+   const m2=kwRe.exec(l.f);let st=m2.index;const pre0=l.t.slice(0,st),verb=/(تنظم|ينظم|تنظّم|بتنظيم|يسر|تسر|تعلن|يعلن|organis|organiz|presents|invite|vous)/i.test(pre0);
+   if(!verb){const cp=pre0.lastIndexOf(":"),cp2=pre0.lastIndexOf("：");const c=Math.max(cp,cp2);st=c>=0?c+1:0;while(st<l.t.length&&/[^\p{L}\p{N}«“"]/u.test(l.t[st]))st++}
+   const q=/[«“"]([^»”"]{8,200})[»”"]/.exec(l.t);
+   let title=q&&/(عنوان|بعنوان|تحت|sous le|intitule|titled|theme)/.test(l.f.slice(0,q.index+4))?q[1]:l.t.slice(st,cutDate(l,st));
+   title=strip(title.replace(tail,""));
+   if(title.length<8)continue;
+   f.t=title.slice(0,200);titleLine=i;tk=true;
+   const pre=l.t.slice(0,st);
+   const om=/(?:تنظم|ينظم|تنظّم|بتنظيم|يسر|تسر|تعلن|يعلن|organise|organisent|organize|organizes|is organizing|presents|invite)\s+(.+?)\s*(?:عن\s*)?(?:تنظيم|انعقاد|اقامة|إقامة)?\s*$/i.exec(pre);
+   if(om)orgFromTitle=strip(om[1].replace(/\s+(?:عن|ب)$/,""));
+   break;
+  }
+  if(!f.t){const i=lines.findIndex(l=>{const c=strip(l.t);return c.length>=10&&!/^https?:/i.test(c)&&!ds.some(r=>r.s>=l.s&&r.s<=l.e)});
+   if(i>=0){f.t=strip(lines[i].t).slice(0,200);titleLine=i}}
+ }
+ let org="";
+ const ol=lines.find(l=>/^[^\p{L}\p{N}]*(الجهه\s*المنظمه|الجهه المنظمة|الجهة المنظمة|المنظم|الهيئه المنظمه|تنظيم|organisateur|organise par|organized by|organised by|hosted by|organizer)\s*[:：\-–]?\s*\S/u.test(l.f.trim()));
+ if(ol)org=strip(ol.t.replace(/^[^:：\-–]*[:：\-–]\s*/,"")||ol.t);
+ if(!org){const im=/(?:organis[ée]e?\s+par|organi[sz]ed\s+by|hosted\s+by|بتنظيم(?:\s+من)?|من\s+تنظيم|تحت\s+اشراف|تحت\s+رعايه|تحت\s+رعاية)\s+([^\n.،,;|]{4,120})/i.exec(T);if(im)org=strip(im[1])}
+ if(!org&&orgFromTitle)org=orgFromTitle;
+ if(!org){const l=lines.find((l,i)=>i!==titleLine&&/(جامعه|كليه|مخبر|مركز|جمعيه|معهد|مدرسه|نادي|اتحاد|وزاره|universite|faculte|laboratoire|centre|association|institut|ecole|university|faculty|laboratory|institute|department)/.test(l.f)&&strip(l.t).length>=6);
+  if(l)org=strip(l.t.replace(/^[^:：]{0,25}[:：]\s*/,"").replace(/^(?:ينظمها|تنظمها|ينظمه|تنظمه|ينظم|تنظم|بتنظيم(?:\s+من)?|تنظيم)\s+/,"").replace(/\s+(?:عن بعد|عبر)(?![\p{L}]).*$/u,"")).slice(0,120)}
+ org=org.replace(/^(?:الجهه المنظمه|الجهة المنظمة|المنظم|الهيئه المنظمه|تنظيم|organis[ée]e?\s+par|organi[sz]ed\s+by|organi[sz]ed\s+by|hosted\s+by|organizer|organisateur)\s*[:：\-–]?\s*/i,"").trim();
+ org=org.replace(/^l['’]/i,"").replace(/^(?:le|la|les)\s+(?=(?:laboratoire|centre|d[ée]partement|facult[ée]|universit[ée]|institut|[ée]cole|association|soci[ée]t[ée]))/i,"");
+ if(org)f.org=org.slice(0,120);
+
+ /* ---- الصنف ---- */
+ const sc={work:0,pro:0,uni:0,sci:0},ttl=titleLine>=0?lines[titleLine].f:"",FS=f.org?F.split(afFold(f.org)).join(" "):F;
+ const bump=(k,re,w)=>{const a=FS.match(new RegExp(re,"g")),b=ttl.match(new RegExp(re,"g"));sc[k]+=(a?a.length:0)+(b?b.length*w:0)};
+ bump("work","ورشه|ورشات|دوره تدريبيه|دورات تدريبيه|تكوين|تدريب|workshop|atelier|formation|training|bootcamp|masterclass",3);
+ bump("pro","ريادة|ريادي|مقاولاتيه|اعمال|مهني|استثمار|startup|entrepreneur|business|industri|professional|تسويق|marketing",2);
+ bump("uni","يوم دراسي|ايام دراسيه|الملتقى الوطني|ملتقى وطني|جامعي|طلبه|طلاب|دكتوراه|ماستر|doctorant|etudiant|journee d'etude|journees d'etude|student|phd",2);
+ bump("sci","علمي|علميه|طبي|طب |صحه|بحث|هندسه|science|scientific|medical|medicine|research|congres|colloque|engineering|health",1);
+ const bk=Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0];if(sc[bk]>0)f.cat=bk;
+
+ /* ---- الوصف ---- */
+ const used=new Set([titleLine]);lines.forEach((l,i)=>{if(ds.some(r=>r.s>=l.s&&r.s<=l.e))used.add(i);if(ol===l)used.add(i)});
+ const parts=[];
+ lines.forEach((l,i)=>{if(used.has(i))return;const c=strip(l.t);
+  if(c.length<25||/(https?:\/\/|www\.)/i.test(c)||/@/.test(c)||/\+?\d[\d\s.\-]{7,}/.test(c))return;
+  if(/^[^\p{L}\p{N}]*(المكان|مكان|المدينه|لغه|لغات|رابط|التسجيل|التاريخ|تاريخ|lieu|location|venue|langues?|languages?|date|link|lien|inscription|registration|contact|للاتصال|هاتف|البريد)(\s+\S+){0,2}\s*[:：\-–]/u.test(afFold(c)))return;
+  if(f.org&&c.includes(f.org))return;parts.push(c)});
+ let d=parts.join(" ").replace(/\s+/g," ");
+ if(!d&&titleLine>=0){const tl=strip(lines[titleLine].t);if(tl.length>(f.t||"").length+10)d=tl}
+ if(d.length>300){d=d.slice(0,300);const k=d.lastIndexOf(" ");d=(k>200?d.slice(0,k):d)+"…"}
+ if(d)f.d=d;
+
+ if(!tk&&!ds.length&&!f.city&&!f.link&&!f.mode){const nf={};return{f:nf,missing:[],notes:["لم أعثر على بيانات مؤتمر في هذا النص"],assumed:false,empty:true}}
+ const need={t:"العنوان",org:"الجهة المنظمة",city:"المدينة",lang:"اللغة",d:"الوصف",scope:"النطاق",cat:"الصنف",mode:"نمط الحضور",deadline:"آخر أجل التسجيل",start:"تاريخ البداية"};
+ return{f,missing:Object.keys(need).filter(k=>!f[k]).map(k=>need[k]),notes,assumed};
+}
+/*AUTOFILL-END*/
+function applyForm(i){const k=["t","org","city","country","lang","d"],o={};k.forEach(x=>{if(typeof i[x]==="string"&&i[x].trim())o[x]=i[x].trim()});
+ if(SC[i.scope])o.scope=i.scope;if(CAT[i.cat])o.cat=i.cat;if(MODES.includes(i.mode))o.mode=i.mode;
+ ["opens","deadline","start","end"].forEach(x=>{if(isD(i[x]))o[x]=i[x]});if(/^https?:\/\/[^\s"'<>]+$/i.test(i.link||""))o.link=i.link;
+ editing=null;draft={...o,img:""};aiFilled=true;
+ const need={t:"العنوان",org:"الجهة",city:"المدينة",lang:"اللغة",d:"الوصف",scope:"النطاق",cat:"الصنف",mode:"نمط الحضور",deadline:"آخر أجل التسجيل",start:"تاريخ البداية"},miss=Object.keys(need).filter(x=>!o[x]).map(x=>need[x]);
+ return `تمت التعبئة: ${Object.keys(o).join(", ")}. الحقول الإجبارية الناقصة: ${miss.length?miss.join("، "):"لا يوجد"}.`}
+const fmtMsg=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+async function aiSend(txt){txt=String(txt||"").trim();if(!txt||busy)return;aiErr="";chat.push({role:"user",content:txt});busy=true;render();let filled=false;
+ try{for(let n=0;n<4;n++){const cb=await callAI();chat.push({role:"assistant",content:cb});const tu=cb.filter(c=>c.type==="tool_use");if(!tu.length)break;
+   chat.push({role:"user",content:tu.map(c=>{filled=true;return{type:"tool_result",tool_use_id:c.id,content:applyForm(c.input||{})}})})}
+ }catch(x){aiErr=({400:"الطلب مرفوض: غالبًا المفتاح غير صالح أو اسم النموذج خاطئ.",401:"مفتاح المساعد غير صالح.",403:"المفتاح بلا صلاحية أو غير مفعّل لهذه الخدمة.",404:"اسم النموذج غير صحيح.",429:"طلبات كثيرة أو رصيد منتهٍ. انتظر قليلًا.",529:"الخدمة مشغولة، أعد المحاولة."})[x]||"تعذّر الاتصال بالمساعد. تأكد من الإنترنت وأعد المحاولة.";chat=chat.filter((m,i)=>!(i===chat.length-1&&m.role==="user"&&typeof m.content==="string"))}
+ busy=false;if(filled&&!aiErr){location.hash="#edit";if(view()==="edit")render();return}render()}
+function aiv(){const k=aiKey(),msgs=chat.map(m=>{if(typeof m.content==="string")return `<div class="msg u">${fmtMsg(m.content)}</div>`;if(m.role==="assistant")return m.content.filter(c=>c.type==="text"&&c.text).map(c=>`<div class="msg a">${fmtMsg(c.text)}</div>`).join("");return""}).join("")+(chat.local||"");
+ const chips=`<div class="chips"><button data-a="ailocal" data-q="how">كيف أضيف مؤتمرًا؟</button><button data-a="ailocal" data-q="pub">كيف يراه الزوار؟</button><button data-a="ailocal" data-q="sum">لخّص لي الوضع الآن</button><button data-a="goadd">عبّي استمارة من إعلان</button>${k?`<button data-a="aisug" data-q="عبّي لي استمارة مؤتمر من هذا الإعلان: ">عبّي استمارة من إعلان</button><button data-a="aisug" data-q="لخّص لي ماذا حدث مؤخرًا في اللوحة وما الذي يحتاج انتباهي">ماذا حدث مؤخرًا؟</button>`:""}</div>`;
+ return `<h2 class="pt">المساعد الذكي</h2><div class="card"><p class="mu" style="margin-top:0">اسألني عن أي شيء في اللوحة، أو الصق إعلان المؤتمر وأعبّئ لك الاستمارة، أو اطلب تلخيصًا لما حدث. أنا لا أحفظ ولا أحذف ولا أنشر: أنت من يضغط الأزرار.</p>${chips}<div class="chat" id="cb">${msgs||`<div class="msg sys">ابدأ بسؤال أو اختر من الأزرار</div>`}${busy?`<div class="msg a"><span class="dots"><span></span><span></span><span></span></span></div>`:""}</div>${aiErr?`<ul class="err" role="alert"><li>• ${esc(aiErr)}</li></ul>`:""}${k?`<div class="aibox"><textarea id="aiq" placeholder="اكتب سؤالك أو الصق إعلان المؤتمر هنا... (Enter للإرسال، Shift+Enter لسطر جديد)" aria-label="رسالتك"></textarea><button class="btn pri" data-a="aisend"${busy?" disabled":""}>إرسال</button></div>${chat.length?`<p style="margin:10px 0 0"><button class="btn" data-a="aiclear">محادثة جديدة</button></p>`:""}`:""}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-a^=ai]");if(!b)return;const a=b.dataset.a;
+ if(a==="aisend"){const t=$("aiq");if(t)aiSend(t.value);return}
+ if(a==="aisug"){const t=$("aiq");if(t){t.value=b.dataset.q;t.focus()}return}
+ if(a==="aiclear"){chat=[];aiErr="";render();return}
+ if(a==="ailocal"){const q=b.dataset.q;chat.push({role:"user",content:({how:"كيف أضيف مؤتمرًا؟",pub:"كيف يراه الزوار؟",sum:"لخّص لي الوضع الآن"})[q]});chat.push({role:"assistant",content:[{type:"text",text:LOCALQ[q]()}]});render();return}});
+document.addEventListener("keydown",e=>{if(e.target.id==="aiq"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();aiSend(e.target.value)}});
+$("logo").innerHTML=LOGO;$("mq").innerHTML=MOSQUE;render();if(pw)load();
+</script>
+</body>
+</html>
