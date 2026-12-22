@@ -14,6 +14,21 @@
 
   /* رابط سيرفر Apps Script (ينتهي بـ /exec). فارغ = الحفظ على الجهاز فقط. */
   var API_URL='https://script.google.com/macros/s/AKfycbxGg26QZu8SK0NtrmnVoBrjP81uyL-eWWu6ohNqa9Repiac6MfFTJFO-4Z8N-HQaISH9w/exec';
+  /* Supabase: المفتاح العام فقط (sb_publishable)، والحماية في قواعد RLS داخل القاعدة. لوحة الإدارة تقرأ هذا الإعداد. */
+  var SB={url:'https://hgeiicvjonwcdbrweock.supabase.co',key:'sb_publishable_DT72ryq5GXpeRNgFyOebMQ_FvvHe5Js'};
+  window.MINBAR_SB=SB;
+  function sbOk(r){if(!r.ok)throw new Error('supabase '+r.status);return r}
+  function sbEvents(){
+    return fetch(SB.url+'/rest/v1/events?select=id,data&order=id',{headers:{apikey:SB.key},cache:'no-store'}).then(sbOk)
+      .then(function(r){return r.json()}).then(function(rows){return rows.map(function(x){return Object.assign({},x.data,{id:x.id})})});
+  }
+  function sbJoin(d){
+    return fetch(SB.url+'/rest/v1/join_requests',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},
+      body:JSON.stringify({name:d['j-name'],email:d['j-email'],phone:d['j-phone'],message:d['j-why'],consent:!!d.ok,
+        details:{birth:d['j-birth'],addr:d['j-addr'],level:d['j-level'],role:d['j-role'],major:d['j-major'],inst:d['j-inst'],rate:d.rate,secs:d.secs||[]}})}).then(sbOk);
+  }
+  /* ينجح إذا وصل الطلب إلى أي من الوجهتين: القاعدة (لوحة الإدارة) أو Apps Script (الإيميل والجدول) */
+  function either(a,b){return new Promise(function(ok,no){var n=0,fail=function(){if(++n===2)no()};a.then(ok,fail);b.then(ok,fail)})}
   /* text/plain يتفادى طلب CORS المسبق الذي لا يقبله Apps Script */
   function send(data){
     return fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
@@ -35,28 +50,30 @@
   var CAT_ICON={sci:'flask',uni:'cap',pro:'case',work:'users'};
 
 
-  /* الفعاليات تأتي من data/events.json وتُحقن وقت البناء (build.py) في window.MINBAR_EVENTS */
-  var RAW=Array.isArray(window.MINBAR_EVENTS)?window.MINBAR_EVENTS:[];
-  /* ما تحفظه لوحة الإدارة في هذا المتصفح يحلّ مكان المنشور ويظهر كفعاليات عادية (بلا وضع معاينة). */
-  try{
-    var LV=localStorage.getItem('minbar.live')==='1'?JSON.parse(localStorage.getItem('minbar.admin.events')||'null'):null;
-    if(Array.isArray(LV))RAW=LV.map(function(x){return Object.assign({},x,{_p:1})});
-  }catch(_){}
-  addEventListener('storage',function(e){if(!document.getElementById('adminFrame')&&e.key==='minbar.admin.events')location.reload()});
+  /* الفعاليات تأتي من قاعدة Supabase. data/events.json (المحقون وقت البناء) احتياط إذا كانت القاعدة فارغة أو غير متاحة. */
+  var BUILT=Array.isArray(window.MINBAR_EVENTS)?window.MINBAR_EVENTS:[];
   /* تاريخ مطلق بصيغة YYYY-MM-DD (يُقرأ بالتوقيت المحلي). */
   function pd(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||''));return m?new Date(+m[1],+m[2]-1,+m[3]):null}
   var TEXT_KEYS=['t','org','city','country','mode','lang','d'];
-  var EVENTS=RAW.map(function(r){
+  function prep(r){
     var e=Object.assign({},r);
-    TEXT_KEYS.forEach(function(k){if(e[k]!=null)e[k]=esc(e[k])});
+    e.id=+r.id;
+    TEXT_KEYS.forEach(function(k){e[k]=esc(e[k])});
+    if(!r.country)e.country='';
     /* تواريخ مطلقة: opens / deadline / start / end */
     e.opens=pd(r.opens)||pd(r.deadline);e.deadline=pd(r.deadline);e.start=pd(r.start);e.end=pd(r.end)||e.start;
     e.n=Math.round((e.end-e.start)/DAY)+1;
     e.st=e.end<today?'past':(e.opens>today?'soon':(diff(e.deadline)<0?'closed':(diff(e.deadline)<=7?'closing':'open')));
     return e;
-  });
-  var UP=EVENTS.filter(function(e){return e.st!=='past'});
-  var PAST=EVENTS.filter(function(e){return e.st==='past'}).sort(function(a,b){return b.start-a.start});
+  }
+  var EVENTS=[],UP=[],PAST=[],loading=true;
+  function setEvents(raw){
+    EVENTS=raw.filter(function(r){return r&&pd(r.deadline)&&pd(r.start)&&CATS.hasOwnProperty(r.cat)}).map(prep);
+    UP=EVENTS.filter(function(e){return e.st!=='past'});
+    PAST=EVENTS.filter(function(e){return e.st==='past'}).sort(function(a,b){return b.start-a.start});
+  }
+  var cached=store.get('minbar.cache',null);
+  setEvents(Array.isArray(cached)&&cached.length?cached:BUILT);
   var ST_LABEL={open:'التسجيل مفتوح',closing:'آخر أجل قريب',soon:'يفتح قريبًا',closed:'انتهى التسجيل',past:'انتهت الفعالية'};
   function byId(id){return EVENTS.filter(function(e){return e.id===id})[0]}
 
@@ -76,7 +93,7 @@
   }
 
   var state={q:'',st:'all',sec:null,sort:'deadline'};
-  var saved=store.get('minbar.alerts',[]);if(!Array.isArray(saved))saved=[];saved=saved.filter(function(id){return !!byId(id)});
+  var saved=store.get('minbar.alerts',[]);if(!Array.isArray(saved))saved=[];
   var prefs=Object.assign({name:'',email:'',role:'',secs:SECTIONS.map(function(s){return s.id}),days:'7',onOpen:true},store.get('minbar.prefs',{})||{});if(!Array.isArray(prefs.secs))prefs.secs=SECTIONS.map(function(s){return s.id});
 
   var DECO='<svg class="deco" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"><circle cx="230" cy="40" r="120"/><ellipse cx="230" cy="40" rx="120" ry="45"/><ellipse cx="230" cy="40" rx="45" ry="120"/><circle cx="230" cy="40" r="70"/><path d="M-10 170C80 120 160 150 320 90" stroke="#F3DD9A" stroke-opacity=".7" stroke-width="2"/></svg>';
@@ -84,7 +101,7 @@
   function card(e,past){
     var on=saved.indexOf(e.id)!==-1;
     var stc=e.st;
-    var im=(/^events-img\/[\w.-]+\.(?:jpe?g|png|webp)$/.test(e.img||'')||(e._p&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(e.img||'')))?e.img:'';
+    var im=(/^events-img\/[\w.-]+\.(?:jpe?g|png|webp)$/.test(e.img||'')||/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(e.img||''))?e.img:'';
     return '<article class="glass card'+(past?' past':'')+'" id="ev-'+e.id+'">'+
       '<div class="poster p-'+e.cat+(im?' hasimg':'')+'">'+(im?'<img class="pimg" src="'+im+'" alt="" loading="lazy">':'')+DECO+
         '<div class="ptop"><span class="st '+stc+'">'+ST_LABEL[stc]+'</span>'+(e.scope==='intl'?'<span class="itag">'+ic('globe')+'دولي</span>':'')+'</div>'+
@@ -126,11 +143,14 @@
     }).join(''):'';
   }
   var NONE_UP='<div class="glass empty empty-none"><span class="e-ic">'+ic('cal')+'</span><h3>لم يتم نشر أي فعالية حتى الآن</h3><p>نعمل على إضافة الملتقيات والمؤتمرات وورشات العمل. فعّل التنبيهات لنعلمك فور نشر أول فعالية.</p><button class="btn sm" data-prefs="1">'+ic('bell')+'<span>فعّل التنبيهات</span></button></div>';
+  var LOADING='<div class="glass empty"><p>جارٍ تحميل الفعاليات...</p></div>';
+  function showBars(on){['#tabs','#upcoming .bar','#strip','#upcoming .meta'].forEach(function(q){var n=$(q);if(n)n.hidden=!on})}
   function renderUp(){
     if(!EVENTS.length){
-      ['#tabs','#upcoming .bar','#strip','#upcoming .meta'].forEach(function(q){var n=$(q);if(n)n.hidden=true});
-      $('#upGrid').innerHTML=NONE_UP;syncAlerts();return;
+      showBars(false);
+      $('#upGrid').innerHTML=loading?LOADING:NONE_UP;syncAlerts();return;
     }
+    showBars(true);
     var list=UP.filter(match).sort(function(a,b){return state.sort==='start'?a.start-b.start:a.deadline-b.deadline});
     $('#evCount').textContent=list.length?list.length+' فعالية':'لا توجد نتائج';
     $('#upGrid').innerHTML=list.length?list.map(function(e){return card(e,false)}).join(''):
@@ -146,7 +166,7 @@
 
   function syncAlerts(){
     $$('[data-bell]').forEach(function(b){b.setAttribute('aria-pressed',String(saved.indexOf(+b.dataset.bell)!==-1))});
-    var c=$('#bellCount');c.textContent=saved.length;c.hidden=!saved.length;
+    var c=$('#bellCount'),n=saved.filter(byId).length;c.textContent=n;c.hidden=!n;
   }
   function toggleBell(id,quiet){
     var i=saved.indexOf(id);
@@ -275,7 +295,7 @@
   }
   function jf(id,icon,label,type,ph,full,req,extra){
     return '<div class="f'+(full?' full':'')+'"><label for="'+id+'">'+ic(icon)+label+(req?' <i>*</i>':'')+'</label>'+
-      '<input id="'+id+'" data-k="'+id+'" type="'+type+'"'+(req?' required':'')+' placeholder="'+ph+'" value="'+esc(jd[id])+'"'+(extra||'')+'></div>';
+      '<input id="'+id+'" data-k="'+id+'" type="'+type+'" maxlength="'+(id==='j-name'?120:id==='j-email'?160:200)+'"'+(req?' required':'')+' placeholder="'+ph+'" value="'+esc(jd[id])+'"'+(extra||'')+'></div>';
   }
   function jopts(id,list,ph){
     return '<select id="'+id+'" data-k="'+id+'" required>'+['' ].concat(list).map(function(r){return '<option value="'+esc(r)+'"'+(jd[id]===r?' selected':'')+'>'+(r||ph)+'</option>'}).join('')+'</select>';
@@ -302,7 +322,7 @@
       body='<div class="f"><span class="lb">المجتمعات التي تهمّك</span></div><div class="opts">'+SECTIONS.map(function(s){
         return '<label class="opt"><input type="checkbox" name="jsec" value="'+s.id+'"'+(chosen.indexOf(s.id)!==-1?' checked':'')+'>'+ic(s.icon)+s.name+'</label>';
       }).join('')+'</div>'+
-      '<div class="f" style="margin-top:16px"><label for="j-why">'+ic('spark')+'لماذا تريد الانضمام؟ <i>*</i></label><textarea id="j-why" data-k="j-why" required minlength="20" placeholder="اكتب بإيجاز دافعك وما تأمل أن تضيفه أو تستفيده من المجتمع">'+esc(jd['j-why'])+'</textarea></div>'+
+      '<div class="f" style="margin-top:16px"><label for="j-why">'+ic('spark')+'لماذا تريد الانضمام؟ <i>*</i></label><textarea id="j-why" data-k="j-why" required minlength="20" maxlength="1000" placeholder="اكتب بإيجاز دافعك وما تأمل أن تضيفه أو تستفيده من المجتمع">'+esc(jd['j-why'])+'</textarea></div>'+
       '<div class="f" style="margin-top:16px"><span class="lb">قيّم خبرتك في المجال</span></div><div class="rate">'+['مبتدئ','متوسط','متقدم'].map(function(r){
         return '<label class="opt"><input type="radio" name="jrate" value="'+r+'"'+((jd.rate||'متوسط')===r?' checked':'')+'>'+r+'</label>';
       }).join('')+'</div>'+
@@ -334,23 +354,13 @@
   }
   function openJoin(){jstep=1;openModal('');joinStep()}
   function joinDone(){
-    if(API_URL){
-      var h=jhead('طلب الانضمام إلى مجتمعات منبر');
-      store.set('minbar.joinDraft',jd);
-      setModal(h+'<div class="ok"><p>جارٍ الإرسال...</p></div>');
-      send(Object.assign({type:'join'},jd)).then(
-        function(){jd={};store.set('minbar.joinDraft',{});result(h,'وصلنا طلبك','سنتواصل معك عبر بريدك أو هاتفك.')},
-        function(){result(h,'تعذّر الإرسال','طلبك محفوظ كمسودة. أعد المحاولة لاحقًا.')});
-      return;
-    }
-    var list=store.get('minbar.joinRequests',[]);
-    var rec=Object.assign({},jd,{at:new Date().toISOString()});
-    list.push(rec);store.set('minbar.joinRequests',list);
-    var nm=jd['j-name'];
-    jd={};store.set('minbar.joinDraft',{});
-    setModal(jhead('تم تسجيل طلب انضمامك')+
-      '<div class="ok"><div class="big">'+ic('check')+'</div><b>شكرًا '+esc(nm)+'</b><p>حفظنا طلبك على هذا الجهاز. إرسال الطلبات إلى فريق منبر غير مفعّل بعد.</p></div>'+
-      '<div class="df"><button class="btn" data-close="1">إغلاق</button></div>');
+    var h=jhead('طلب الانضمام إلى مجتمعات منبر');
+    store.set('minbar.joinDraft',jd);
+    setModal(h+'<div class="ok"><p>جارٍ الإرسال...</p></div>');
+    var data=Object.assign({type:'join'},jd);
+    either(sbJoin(data),send(data)).then(
+      function(){jd={};store.set('minbar.joinDraft',{});result(h,'وصلنا طلبك','سنتواصل معك عبر بريدك أو هاتفك.')},
+      function(){result(h,'تعذّر الإرسال','طلبك محفوظ كمسودة. أعد المحاولة لاحقًا.')});
   }
   document.addEventListener('input',function(e){if(e.target.setCustomValidity)e.target.setCustomValidity('')});
   document.addEventListener('click',function(ev){
@@ -444,7 +454,12 @@
     if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',u)})();
 
 
-  renderFoot();renderStrip();renderArchive();renderUp();
+  function renderAll(){renderStrip();renderArchive();renderUp()}
+  renderFoot();renderAll();
+  sbEvents().then(function(list){
+    try{localStorage.setItem('minbar.cache',JSON.stringify(list))}catch(e){try{localStorage.removeItem('minbar.cache')}catch(_){}}
+    loading=false;setEvents(list.length?list:BUILT);renderAll();
+  },function(){loading=false;renderAll()});
 })();
 
 
