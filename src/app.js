@@ -543,3 +543,13 @@
   sync();
   el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
 })();
+
+/* الهاتف: فتح وإغلاق نبذة صاحبة المنصة */
+(function(){
+  var b=document.querySelector('.more');if(!b)return;
+  b.addEventListener('click',function(){
+    var open=document.querySelector('.founder .bio').classList.toggle('open');
+    b.setAttribute('aria-expanded',String(open));
+    b.textContent=open?'عرض أقل':'اقرأ المزيد';
+  });
+})();

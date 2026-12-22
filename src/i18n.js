@@ -1,5 +1,6 @@
 (function(){
 var D={
+"اقرأ المزيد":"Read more","عرض أقل":"Show less",
 "منبر":"Minbar","منبر | المؤتمرات والملتقيات العلمية في الجزائر والعالم":"Minbar | Scientific conferences and forums in Algeria and the world","بحث في الفعاليات":"Search events","منصة جديدة للمؤتمرات والملتقيات":"A new platform for conferences and forums",
 "كل ملتقى علمي":"Every scientific forum","في الجزائر والعالم":"in Algeria and the world","على منبر واحد":"on one Minbar",
 "منبر منصة رقمية تجمع المؤتمرات والندوات والأيام الدراسية وورشات العمل، لتصل إلى فرصتك العلمية والأكاديمية وتعرف آجال التسجيل قبل أن تنتهي.":"Minbar is a digital platform that brings together conferences, seminars, study days, and workshops, so you can reach your scientific and academic opportunity and know the registration deadlines before they pass.",

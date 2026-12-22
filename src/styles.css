@@ -810,3 +810,27 @@ html[data-lang="en"] .hero-photo::after{background:linear-gradient(to right,colo
 html[data-lang="en"] .hero-swoosh{transform:scaleX(-1)}
 @media (max-width:900px){.hero-photo{background-size:cover;background-position:center bottom}.hero-txt{border-radius:24px}}
 
+/* ===== الهاتف: الفعاليات أولاً، صفحة أقصر، تمرير أخف ===== */
+.more{display:none}
+@media (max-width:700px){
+  main{display:flex;flex-direction:column}
+  main>*{width:100%}
+  #about{order:1}
+  #archive{order:2}
+  .hero-in>.emb{display:none}
+  .hero-in{padding-block:18px 24px}
+  .sect{scroll-margin-top:116px}
+  .founder .bio:not(.open)>:not(.quote:first-child){display:none}
+  .more{display:block;margin:14px auto 0;background:transparent;border:1px solid rgba(243,221,154,.55);color:#F3DD9A;border-radius:999px;padding:8px 22px;font:inherit;font-weight:700}
+  .poster{height:128px}
+  .pbig svg{width:52px;height:52px}
+  .cdesc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .empty-none{padding:26px 16px}
+}
+/* أجهزة اللمس: بلا ضبابية ولا حركات متكررة، حتى يبقى التمرير سلساً */
+@media (max-width:900px),(pointer:coarse){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .head,.lgm,.dlg{background:var(--bg)!important}
+  .arch,.arch::before,.arch::after,.arch *,.stairs i,.stairs i::after,.star,.emb::before,.emb::after{animation:none!important}
+  .bg{transform:none;transition:none;will-change:auto}
+}
