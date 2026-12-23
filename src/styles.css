@@ -1066,3 +1066,7 @@ html .side{-webkit-backdrop-filter:blur(6px) saturate(1.8)!important;backdrop-fi
 :root:not([data-theme="light"]) .side .sd-join{background:rgba(243,221,154,.07);border-color:rgba(243,221,154,.28);box-shadow:none}
 :root:not([data-theme="light"]) .side .sd-rail .sd-act[aria-current]{color:#F3DD9A}
 }
+
+/* ===== Blur خفيف عند التمرير ===== */
+.mb-blur{opacity:.25;filter:blur(7px);translate:0 16px}
+.mb-blur.mb-in{opacity:1;filter:blur(0);translate:0 0;transition:opacity .7s ease,filter .7s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
