@@ -1027,3 +1027,20 @@
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   set(saved?saved==='on':!calm);
 })();
+
+/* Blur خفيف: الأقسام تتوضح وهي داخلة للشاشة */
+(function(){
+  if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target;io.unobserve(el);el.classList.add('mb-in');
+      /* ننظف بعد الحركة حتى لا يبقى filter على العنصر */
+      setTimeout(function(){el.classList.remove('mb-blur','mb-in')},800);
+    });
+  },{rootMargin:'0px 0px -8% 0px'});
+  [].forEach.call(document.querySelectorAll('.sect .shead,.sect .info,.sect .founder,.sect .empty,.ft'),function(el){
+    if(el.getBoundingClientRect().top<innerHeight)return; /* الظاهر من البداية يبقى واضحاً */
+    el.classList.add('mb-blur');io.observe(el);
+  });
+})();
