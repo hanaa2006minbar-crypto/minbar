@@ -467,4 +467,12 @@
   document.getElementById("rfGo").onclick=function(){location.reload()};
 })();
 </script>
+<style id="rf-nocopy">
+#rfDlg,#rfDlg *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+</style>
+<script>
+["copy","cut","contextmenu","dragstart","selectstart"].forEach(function(t){
+  document.getElementById("rfDlg").addEventListener(t,function(e){e.preventDefault()});
+});
+</script>
 </body></html>
