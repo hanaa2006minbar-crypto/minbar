@@ -1230,6 +1230,7 @@ html .side{-webkit-backdrop-filter:blur(6px) saturate(1.8)!important;backdrop-fi
       <input id="hq" type="search" placeholder="ابحث عن ملتقى أو مؤتمر أو مدينة..." autocomplete="off" enterkeyhint="search">
     </form>
     <div class="hgrp" style="gap:8px">
+      <button type="button" class="ibtn rf-btn" id="rfBtn" aria-label="تحديث الواجهة" title="تحديث الواجهة"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
       <button class="ibtn" id="bellBtn" aria-label="تنبيهاتي"><svg class="i"><use href="#i-bell"/></svg><span class="cnt" id="bellCount" hidden>0</span></button>
       <button class="tsw" id="themeBtn" role="switch" aria-checked="false" aria-label="تبديل الوضع الداكن والفاتح" type="button">
         <svg class="tr l"><use href="#i-sun"/></svg><svg class="tr r"><use href="#i-moon"/></svg>
@@ -2669,7 +2670,25 @@ root.classList.remove('pre-en');
 .rf-btn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:2px solid #d8a63f;border-radius:999px;background:#0c4630;color:#fef8ea;font:inherit;font-weight:700;cursor:pointer}
 .rf-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<button type="button" class="rf-btn" id="rfBtn" dir="rtl"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>تحديث الواجهة</button>
+<style id="refresh-glass">
+.rf-btn,#rfDlg{-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 28px rgba(12,70,48,.22),inset 0 1px 0 rgba(255,255,255,.65)}
+.rf-btn{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.2));color:#0c4630}
+.rf-btn:hover{background:rgba(255,255,255,.7)}
+#rfDlg{background:linear-gradient(135deg,rgba(255,253,246,.82),rgba(254,248,234,.66));color:#0c4630}
+#rfDlg::backdrop{background:rgba(5,25,17,.3)}
+#rfDlg .mf-btn{background:rgba(12,70,48,.88);border:1px solid rgba(255,255,255,.35)}
+#rfDlg #rfNo{background:rgba(255,255,255,.45);color:#0c4630;border-color:rgba(12,70,48,.25)}
+:root[data-theme="dark"] .rf-btn{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06));color:#f3ead3;border-color:rgba(255,255,255,.25)}
+:root[data-theme="dark"] #rfDlg{background:rgba(15,31,24,.78);color:#f3ead3;border-color:rgba(255,255,255,.2)}
+:root[data-theme="dark"] #rfDlg #rfNo{color:#f3ead3;background:rgba(255,255,255,.1)}
+</style>
+<style id="refresh-place">
+.head .rf-btn{position:static;display:inline-grid;place-items:center;flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:14px}
+.head .rf-btn svg{transition:transform .5s}
+.head .rf-btn:hover svg{transform:rotate(180deg)}
+.head .rf-btn:focus-visible{outline:3px solid #d8a63f;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.head .rf-btn svg{transition:none}}
+</style>
 <dialog class="mf-dlg" id="rfDlg" dir="rtl" aria-labelledby="rfTitle">
   <h3 id="rfTitle">تحديث الواجهة</h3>
   <p>عند الضغط على «تحديث الآن» تُعاد تحميل الصفحة، فيظهر المحتوى المنشور وتُعاد الواجهة إلى ترتيبها.</p>
