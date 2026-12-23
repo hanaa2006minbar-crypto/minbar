@@ -1210,6 +1210,7 @@ html .side{-webkit-backdrop-filter:blur(6px) saturate(1.8)!important;backdrop-fi
     <button type="button" class="sd-act" id="sdBell" aria-label="تنبيهاتي" title="تنبيهاتي"><svg class="i"><use href="#i-bell"/></svg><span class="cnt" id="sdBellCount" hidden></span></button>
     <button type="button" class="sd-act" id="sdTheme" aria-label="تبديل الوضع الداكن والفاتح" title="تبديل الوضع الداكن والفاتح"><svg class="i"><use href="#i-moon"/></svg></button>
     <button type="button" class="sd-act" id="sdSnow" aria-label="الثلج" aria-pressed="true" title="الثلج"><svg class="i"><use href="#i-snow"/></svg></button>
+    <button type="button" class="sd-act rf-btn" id="rfBtn" aria-label="تحديث الواجهة" title="تحديث الواجهة"><svg class="i" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
     <button type="button" class="sd-act" id="sdClose" aria-label="إغلاق القائمة" title="إغلاق القائمة"><svg class="i"><use href="#i-x"/></svg></button>
     <div class="sd-where" id="sdWhere" aria-hidden="true">الرئيسية</div>
   </div>
@@ -1230,7 +1231,6 @@ html .side{-webkit-backdrop-filter:blur(6px) saturate(1.8)!important;backdrop-fi
       <input id="hq" type="search" placeholder="ابحث عن ملتقى أو مؤتمر أو مدينة..." autocomplete="off" enterkeyhint="search">
     </form>
     <div class="hgrp" style="gap:8px">
-      <button type="button" class="ibtn rf-btn" id="rfBtn" aria-label="تحديث الواجهة" title="تحديث الواجهة"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg></button>
       <button class="ibtn" id="bellBtn" aria-label="تنبيهاتي"><svg class="i"><use href="#i-bell"/></svg><span class="cnt" id="bellCount" hidden>0</span></button>
       <button class="tsw" id="themeBtn" role="switch" aria-checked="false" aria-label="تبديل الوضع الداكن والفاتح" type="button">
         <svg class="tr l"><use href="#i-sun"/></svg><svg class="tr r"><use href="#i-moon"/></svg>
@@ -2683,11 +2683,11 @@ root.classList.remove('pre-en');
 :root[data-theme="dark"] #rfDlg #rfNo{color:#f3ead3;background:rgba(255,255,255,.1)}
 </style>
 <style id="refresh-place">
-.head .rf-btn{position:static;display:inline-grid;place-items:center;flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:14px}
-.head .rf-btn svg{transition:transform .5s}
-.head .rf-btn:hover svg{transform:rotate(180deg)}
-.head .rf-btn:focus-visible{outline:3px solid #d8a63f;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){.head .rf-btn svg{transition:none}}
+.sd-rail .rf-btn{position:static;display:grid!important;place-items:center;flex:none;min-height:0;padding:0;visibility:visible!important;opacity:1!important;border:2px solid #d8a63f}
+.sd-rail .rf-btn svg{transition:transform .5s}
+.sd-rail .rf-btn:hover svg{transform:rotate(180deg)}
+.sd-rail .rf-btn:focus-visible{outline:3px solid #d8a63f;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.sd-rail .rf-btn svg{transition:none}}
 </style>
 <dialog class="mf-dlg" id="rfDlg" dir="rtl" aria-labelledby="rfTitle">
   <h3 id="rfTitle">تحديث الواجهة</h3>
