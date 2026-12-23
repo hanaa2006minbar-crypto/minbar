@@ -1,5 +1,7 @@
 (function(){
 var D={
+"الثلج":"Snow",
+"القائمة الجانبية":"Side menu","فتح القائمة":"Open menu","إغلاق القائمة":"Close menu","طي القائمة":"Collapse menu","توسيع القائمة":"Expand menu","المؤتمرات والملتقيات":"Conferences and forums","الرئيسية":"Home","تعريف المنصة":"About","المجتمعات":"Communities","انضم إلينا":"Join us","انضمام":"Join",
 "اقرأ المزيد":"Read more","عرض أقل":"Show less",
 "منبر":"Minbar","منبر | المؤتمرات والملتقيات العلمية في الجزائر والعالم":"Minbar | Scientific conferences and forums in Algeria and the world","بحث في الفعاليات":"Search events","منصة جديدة للمؤتمرات والملتقيات":"A new platform for conferences and forums",
 "كل ملتقى علمي":"Every scientific forum","في الجزائر والعالم":"in Algeria and the world","على منبر واحد":"on one Minbar",
