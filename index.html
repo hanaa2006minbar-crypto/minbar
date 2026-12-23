@@ -1127,6 +1127,27 @@ html .side{-webkit-backdrop-filter:blur(6px) saturate(1.8)!important;backdrop-fi
 .hero .hero-photo::before,.hero .hero-photo::after{animation:none!important;transition:none!important;background-attachment:scroll!important}
 .hero .hero-art,.hero .hero-photo{transition:none!important;translate:none!important;scale:none!important}
 </style>
+<style id="ipad-fix">
+/* الآيباد بالوضع العمودي والشاشات المتوسطة */
+@media (min-width:600px) and (max-width:1024px){
+  .hero .hero-in{display:flex!important;flex-direction:column!important;align-items:center!important;gap:32px!important;height:auto!important;padding-inline:24px!important}
+  .hero .hero-txt{width:100%!important;max-width:680px!important;margin-inline:auto!important}
+  .hero .emb{width:100%!important;max-width:420px!important;margin-inline:auto!important}
+  .hero h1{font-size:clamp(38px,6.5vw,58px)!important}
+  .sect .wrap,.foot .mf-in{max-width:100%!important;padding-inline:24px!important}
+  .intro{grid-template-columns:1fr!important}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .foot .mf-in>*{padding-inline:12px!important}
+}
+/* الآيباد بالوضع الأفقي */
+@media (min-width:1025px) and (max-width:1366px) and (pointer:coarse){
+  .hero h1{font-size:clamp(44px,4.6vw,62px)!important}
+}
+/* أزرار مريحة للمس */
+@media (pointer:coarse){
+  .btn,.chip,.mf-follow,.mf-col>a,.mf-col>button{min-height:44px}
+}
+</style>
 </head><body>
 
 
