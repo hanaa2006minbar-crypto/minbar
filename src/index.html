@@ -43,6 +43,16 @@
 .mf-dlg .mf-btn{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border:0;border-radius:12px;background:#0c4630;color:#fef8ea;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
 .mf-dlg .mf-x{float:inline-end;border:0;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer}
 </style>
+<style id="hero-fix">
+/* الصورة والقوس يأخذان نفس المساحة دائمًا */
+.hero{position:relative!important;overflow:hidden!important}
+.hero .hero-art{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;transform:none!important;pointer-events:none}
+.hero .hero-art>.hero-photo,.hero .hero-art>.hero-swoosh{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important}
+.hero .hero-photo{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;background-attachment:scroll!important;transform:none!important;animation:none!important}
+.hero .hero-photo.hp-ar{clip-path:url(#hcR)!important}
+.hero .hero-photo.hp-en{clip-path:url(#hcL)!important}
+.hero .hero-in{position:relative;z-index:1}
+</style>
 </head><body>
 
 
