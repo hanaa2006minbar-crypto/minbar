@@ -4,7 +4,45 @@
 <meta name="claude:search" content="موقع عربي (من اليمين إلى اليسار) لمنصة منبر MINBAR التي تجمع المؤتمرات والملتقيات والندوات والأيام الدراسية وورشات العمل في الجزائر والعالم. تصميم زجاجي شفاف بألوان الأخضر الغامق والبيج والذهبي، فيه هيرو بشعار دائري وبطاقات فعاليات وأرشيف ونافذة منبثقة لتفعيل التنبيهات. يمكن البحث والتصفية حسب القسم وحالة التسجيل. يشبه مواقع المبادرات والمؤتمرات الأكاديمية.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Reem+Kufi:wght@400;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@600;700&display=swap">
-<link rel="stylesheet" href="footer.css">
+<style>
+.foot.mf{--mg:#0c4630;--mt:#0c4630;--mo:#d8a63f;--mc:#fef8ea;--mb:#fef8ea;margin:0;padding:0;border:0;background:var(--mb);color:var(--mt)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .foot.mf{--mt:#f3ead3;--mb:#0f1f18}}
+:root[data-theme="dark"] .foot.mf{--mt:#f3ead3;--mb:#0f1f18}
+.mf *{box-sizing:border-box}
+.mf a{color:inherit;text-decoration:none}
+.mf .mf-in{max-width:1200px;margin:0 auto;padding:48px 16px 32px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr}
+.mf .mf-in>*{padding:0 24px;min-width:0}
+.mf .mf-col{border-inline-start:1px solid rgba(128,128,128,.3)}
+.mf .mf-brand{display:flex;align-items:center;gap:12px}
+.mf .mf-brand img{width:88px;height:88px;object-fit:contain}
+.mf .mf-brand b{display:block;font-size:38px;line-height:1.2}
+.mf .mf-brand span{color:var(--mo);font-weight:700;letter-spacing:.04em}
+.mf p{margin:14px 0 20px;line-height:1.9}
+.mf .mf-follow{display:inline-block;background:var(--mg);color:var(--mc);border-radius:14px;padding:6px 38px;font-weight:700}
+.mf .mf-soc{display:flex;gap:12px;margin-top:14px}
+.mf .mf-soc a{background:var(--mg);color:var(--mc);width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.mf .mf-soc svg{width:25px;height:25px;fill:currentColor}
+.mf h4{font-size:24px;font-weight:700;margin:0 0 22px;color:inherit;opacity:1}
+.mf h4::after{content:"";display:block;width:60px;height:4px;border-radius:4px;background:var(--mo);margin-top:8px}
+.mf .mf-col>a,.mf .mf-col>button{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:500;text-align:start;cursor:pointer}
+.mf .mf-col>a::before,.mf .mf-col>button::before{content:"›";font-weight:700;margin-inline-end:10px}
+.mf a:focus-visible,.mf button:focus-visible{outline:3px solid var(--mo);outline-offset:3px}
+.mf .mf-bar{border-top:1px solid rgba(128,128,128,.3);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px;padding:20px 16px}
+.mf .mf-dev{border-inline:3px solid var(--mo);padding:6px 22px;font-weight:700}
+.mf .mf-code{background:var(--mg);color:var(--mc);border-radius:14px;padding:6px 16px;font-weight:700}
+.mf .mf-wave{display:block;width:100%;height:56px}
+@media(max-width:900px){.mf .mf-in{grid-template-columns:1fr 1fr;row-gap:32px}.mf .mf-col{border:0}}
+@media(max-width:560px){.mf .mf-in{grid-template-columns:1fr}}
+.mf button.mf-follow{border:0;cursor:pointer;font:inherit;font-weight:700}
+.mf-dlg{width:min(440px,calc(100vw - 32px));max-height:85vh;overflow:auto;border:0;border-top:5px solid #d8a63f;border-radius:18px;padding:22px;background:#fef8ea;color:#0c4630;font:inherit;text-align:start}
+.mf-dlg::backdrop{background:rgba(5,25,17,.6)}
+.mf-dlg h3{margin:0 0 14px;font-size:22px}
+.mf-dlg p{line-height:1.9;margin:0 0 12px}
+.mf-dlg summary{cursor:pointer;font-weight:700;padding:8px 0}
+.mf-dlg input,.mf-dlg textarea{width:100%;box-sizing:border-box;margin-bottom:10px;padding:10px;border:1px solid #0c463055;border-radius:10px;background:#fff;color:#0c4630;font:inherit}
+.mf-dlg .mf-btn{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border:0;border-radius:12px;background:#0c4630;color:#fef8ea;font:inherit;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.mf-dlg .mf-x{float:inline-end;border:0;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer}
+</style>
 </head><body>
 
 
@@ -226,7 +264,7 @@
       <div class="mf-brand"><img src="assets/logo-minbar.png" alt="شعار منبر"><div><b>منبر</b><span>MINBAR</span></div></div>
       <p>منصة رقمية تجمع المؤتمرات والندوات والفرص الأكاديمية.</p>
       <button type="button" class="mf-follow" data-mf="follow">تابعنا</button>
-      <div class="mf-soc"><a href="#" aria-label="Facebook" data-social="facebook"><svg viewBox="0 0 24 24"><path d="M14 22v-8h3l.5-4H14V8c0-1 .5-2 2-2h2V2.500C17 2.200 16 2 15 2c-3 0-5 2-5 5.500V10H7v4h3v8z"/></svg></a><a href="#" aria-label="Instagram" data-social="instagram"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01" stroke-linecap="round"/></g></svg></a><a href="#" aria-label="LinkedIn" data-social="linkedin"><svg viewBox="0 0 24 24"><path d="M4 9h4v12H4zM6 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 6 3zm4 6h4v2c.6-1.2 2-2.300 4-2.300 3 0 4 2 4 5V21h-4v-6.500c0-1.500-.4-2.500-1.8-2.500-1.600 0-2.200 1.100-2.200 2.700V21h-4z"/></svg></a><a href="#" aria-label="YouTube" data-social="youtube"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm5 3.500v7l6-3.500z"/></svg></a></div>
+      <div class="mf-soc"><a href="#" aria-label="Facebook" data-social="facebook"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M14 22v-8h3l.5-4H14V8c0-1 .5-2 2-2h2V2.500C17 2.200 16 2 15 2c-3 0-5 2-5 5.500V10H7v4h3v8z"/></svg></a><a href="#" aria-label="Instagram" data-social="instagram"><svg width="25" height="25" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01" stroke-linecap="round"/></g></svg></a><a href="#" aria-label="LinkedIn" data-social="linkedin"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M4 9h4v12H4zM6 3a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 6 3zm4 6h4v2c.6-1.2 2-2.300 4-2.300 3 0 4 2 4 5V21h-4v-6.500c0-1.500-.4-2.500-1.8-2.500-1.600 0-2.200 1.100-2.200 2.700V21h-4z"/></svg></a><a href="#" aria-label="YouTube" data-social="youtube"><svg width="25" height="25" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm5 3.500v7l6-3.500z"/></svg></a></div>
     </div>
     <div class="fl mf-col" id="footLinks"><h4>الأقسام</h4></div>
     <div class="mf-col"><h4>عن المنصة</h4><a href="#about">من نحن</a><a href="#" data-mf="how">كيف تعمل منبر؟</a><a href="#" data-mf="faq">الأسئلة الشائعة</a><a href="#" data-mf="contact">اتصل بنا</a></div>
@@ -246,5 +284,115 @@
 
 
 <script src="i18n.js"></script>
-<script src="footer.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  // ضع هنا بريدك وروابط حساباتك الحقيقية
+  var CONFIG = {
+    email: "",
+    facebook: "",
+    instagram: "",
+    linkedin: "",
+    youtube: ""
+  };
+  var NAMES = { facebook: "Facebook", instagram: "Instagram", linkedin: "LinkedIn", youtube: "YouTube" };
+
+  var dlg = document.createElement("dialog");
+  dlg.className = "mf-dlg";
+  dlg.dir = "rtl";
+  dlg.lang = "ar";
+  document.body.appendChild(dlg);
+
+  function open(title, body) {
+    dlg.innerHTML = '<button type="button" class="mf-x" aria-label="إغلاق">×</button><h3>' + title + "</h3>" + body;
+    if (!dlg.open) dlg.showModal();
+  }
+
+  function form(title) {
+    open(title,
+      '<form data-subject="' + title + '">' +
+      '<input name="name" required placeholder="الاسم" aria-label="الاسم">' +
+      '<textarea name="msg" rows="4" required placeholder="رسالتك" aria-label="رسالتك"></textarea>' +
+      '<button class="mf-btn">إرسال</button><p role="status"></p></form>');
+  }
+
+  var VIEWS = {
+    follow: function () {
+      var list = Object.keys(NAMES).map(function (k) {
+        return CONFIG[k]
+          ? '<a class="mf-btn" target="_blank" rel="noopener" href="' + CONFIG[k] + '">' + NAMES[k] + "</a>"
+          : "<p>" + NAMES[k] + ": قريبًا</p>";
+      }).join("");
+      open("تابعنا", list);
+    },
+    how: function () {
+      open("كيف تعمل منبر؟",
+        "<p>١. تصفّح الفعاليات القادمة.</p><p>٢. ابحث بالعنوان أو المدينة أو الجهة المنظمة، وصفِّ حسب القسم وحالة التسجيل.</p><p>٣. تابع آجال التسجيل عبر التنبيهات.</p>");
+    },
+    faq: function () {
+      open("الأسئلة الشائعة",
+        "<details><summary>ما هي منصة منبر؟</summary><p>منصة رقمية تجمع المؤتمرات والملتقيات والندوات والأيام الدراسية وورشات العمل.</p></details>" +
+        "<details><summary>لمن المنصة؟</summary><p>للباحثين والطلبة والمهندسين.</p></details>" +
+        "<details><summary>هل تشمل فعاليات خارج الجزائر؟</summary><p>نعم، في الجزائر والعالم.</p></details>");
+    },
+    contact: function () { form("اتصل بنا"); },
+    feedback: function () { form("اقتراحات وشكاوى"); },
+    support: function () { form("دعم المستخدمين"); },
+    email: function () {
+      open("البريد الإلكتروني", CONFIG.email
+        ? '<a class="mf-btn" href="mailto:' + CONFIG.email + '">' + CONFIG.email + "</a>"
+        : "<p>سيتوفر البريد قريبًا.</p>");
+    }
+  };
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-mf]");
+    if (t) {
+      e.preventDefault();
+      VIEWS[t.getAttribute("data-mf")]();
+      return;
+    }
+    var s = e.target.closest("[data-social]");
+    if (s) {
+      e.preventDefault();
+      var url = CONFIG[s.getAttribute("data-social")];
+      if (url) window.open(url, "_blank", "noopener");
+      else VIEWS.follow();
+      return;
+    }
+    if (e.target === dlg || e.target.closest(".mf-x")) dlg.close();
+  });
+
+  dlg.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    if (!CONFIG.email) {
+      f.querySelector("[role=status]").textContent = "لم تُرسل الرسالة: بريد المنصة غير مضبوط بعد.";
+      return;
+    }
+    location.href = "mailto:" + CONFIG.email +
+      "?subject=" + encodeURIComponent(f.dataset.subject) +
+      "&body=" + encodeURIComponent(f.elements.msg.value + "\n\n" + f.elements.name.value);
+  });
+
+  // زر "اقرأ المزيد": يعمل فقط إذا لم يتكفّل به app.js
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".more");
+    if (!btn) return;
+    var before = btn.getAttribute("aria-expanded");
+    setTimeout(function () {
+      if (btn.getAttribute("aria-expanded") !== before) return;
+      var open = before !== "true";
+      var bio = btn.parentElement.querySelector(".bio");
+      if (!bio) return;
+      bio.style.display = open ? "block" : "none";
+      bio.style.maxHeight = open ? "none" : "";
+      bio.style.overflow = open ? "visible" : "";
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "إخفاء" : "اقرأ المزيد";
+    }, 0);
+  });
+})();
+</script>
 </body></html>
