@@ -2665,4 +2665,24 @@ root.classList.remove('pre-en');
   });
 })();
 </script>
+<style id="refresh-style">
+.rf-btn{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:2px solid #d8a63f;border-radius:999px;background:#0c4630;color:#fef8ea;font:inherit;font-weight:700;cursor:pointer}
+.rf-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<button type="button" class="rf-btn" id="rfBtn" dir="rtl"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>تحديث الواجهة</button>
+<dialog class="mf-dlg" id="rfDlg" dir="rtl" aria-labelledby="rfTitle">
+  <h3 id="rfTitle">تحديث الواجهة</h3>
+  <p>عند الضغط على «تحديث الآن» تُعاد تحميل الصفحة، فيظهر المحتوى المنشور وتُعاد الواجهة إلى ترتيبها.</p>
+  <p>أي نص كتبته ولم ترسله سيُمسح.</p>
+  <button type="button" class="mf-btn" id="rfGo">تحديث الآن</button>
+  <button type="button" class="mf-btn" id="rfNo">إلغاء</button>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById("rfDlg");
+  document.getElementById("rfBtn").onclick=function(){d.showModal()};
+  document.getElementById("rfNo").onclick=function(){d.close()};
+  document.getElementById("rfGo").onclick=function(){location.reload()};
+})();
+</script>
 </body></html>
