@@ -1085,6 +1085,14 @@ html .side{-webkit-backdrop-filter:blur(6px) saturate(1.8)!important;backdrop-fi
 #modal.from-join .dlg{animation:joinRise .55s cubic-bezier(.2,.9,.25,1.1) both}
 @keyframes joinFade{from{opacity:0}}
 @keyframes joinRise{from{opacity:0;transform:translateY(48px) scale(.94)}}
+
+/* ===== تخفيف الهاتف ===== */
+@media (max-width:700px){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .head,.dlg,.lgm,.hero-txt{background:var(--bg)}
+  .bg{will-change:auto;transform:none}
+  .mb-blur,.mb-in{filter:none!important}
+}
 </style>
 <script>try{if(localStorage.getItem("minbar.lang")==="en"){document.documentElement.classList.add("pre-en");setTimeout(function(){document.documentElement.classList.remove("pre-en")},2500)}}catch(e){}</script>
 <title>منبر | المؤتمرات والملتقيات العلمية في الجزائر والعالم</title><meta name="description" content="منبر منصة رقمية تجمع المؤتمرات والملتقيات والندوات والأيام الدراسية وورشات العمل في الجزائر والعالم، مع تنبيهات بآجال التسجيل."><meta name="theme-color" content="#0F3D2E" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0A1812" media="(prefers-color-scheme: dark)"><meta property="og:type" content="website"><meta property="og:site_name" content="منبر | MINBAR"><meta property="og:locale" content="ar_DZ"><meta property="og:title" content="منبر | المؤتمرات والملتقيات العلمية في الجزائر والعالم"><meta property="og:description" content="منبر منصة رقمية تجمع المؤتمرات والملتقيات والندوات والأيام الدراسية وورشات العمل في الجزائر والعالم، مع تنبيهات بآجال التسجيل."><meta name="twitter:card" content="summary"><meta name="twitter:title" content="منبر | المؤتمرات والملتقيات العلمية في الجزائر والعالم"><meta name="twitter:description" content="منبر منصة رقمية تجمع المؤتمرات والملتقيات والندوات والأيام الدراسية وورشات العمل في الجزائر والعالم، مع تنبيهات بآجال التسجيل."><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230F3D2E'/%3E%3Cpath d='M32 12l4.4 15.6L52 32l-15.6 4.4L32 52l-4.4-15.6L12 32l15.6-4.4z' fill='%23C8A24A'/%3E%3C/svg%3E">
