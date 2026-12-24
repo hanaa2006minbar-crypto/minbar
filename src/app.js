@@ -1104,3 +1104,23 @@
     clearTimeout(timers.get(u));timers.set(u,setTimeout(function(){u.classList.remove('arrive')},1200));
   },true);
 })();
+
+/* ===== هبّة هوا عند تبديل الوضع ===== */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('#themeBtn');if(!b)return;
+    var old=document.getElementById('wind');if(old)old.remove();
+    var r=b.getBoundingClientRect(),toDark=b.getAttribute('aria-checked')!=='true';
+    var w=document.createElement('div');w.id='wind';w.setAttribute('aria-hidden','true');
+    var dir=r.left+r.width/2<innerWidth/2?1:-1,n=innerWidth<700?14:24,h='';
+    for(var i=0;i<n;i++){
+      var len=60+Math.random()*130;
+      h+='<svg viewBox="0 0 120 24" preserveAspectRatio="none" style="top:'+(Math.random()*96)+'%;width:'+len+'px;left:'+(dir>0?-len:innerWidth)+'px;--x:'+(dir*(innerWidth+len*2))+'px;--y:'+(Math.random()*60-30)+'px;animation-delay:'+(Math.random()*.35)+'s"><path'+(dir<0?' transform="matrix(-1 0 0 1 120 0)"':'')+' d="M2 14C34 4 62 22 92 12c12-4 22-2 22 3s-9 7-11 2"/></svg>';
+    }
+    w.innerHTML=h;w.className=toDark?'night':'day';
+    document.body.appendChild(w);
+    b.classList.remove('gust');void b.offsetWidth;b.classList.add('gust');
+    setTimeout(function(){w.remove();b.classList.remove('gust')},1400);
+  },true);
+})();
