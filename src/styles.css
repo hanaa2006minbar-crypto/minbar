@@ -1101,9 +1101,3 @@ button,.btn,a[href^="#"],summary,.mf-btn{-webkit-tap-highlight-color:transparent
   .mb-blur,.mb-in{filter:none!important}
 }
 
-/* ===== تبديل الوضع: تلاشي خفيف وتمطيط المقبض ===== */
-.tsweep{animation-duration:.3s;will-change:opacity}
-.tswitching .tsw .kn{transition:transform .45s cubic-bezier(.34,1.45,.5,1)!important}
-.tswitching .tsw .kn svg{transition:transform .45s,opacity .2s!important}
-.tsw.gust .kn{animation:stretch .5s ease-out}
-@keyframes stretch{35%{scale:1.45 .78}65%{scale:.9 1.1}85%{scale:1.04 .97}}
