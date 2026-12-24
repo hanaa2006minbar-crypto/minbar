@@ -1074,32 +1074,33 @@
   });
 })();
 
-/* ===== حركة زرّي الهيرو ===== */
+/* ===== حركات الضغط والانتقال والدخول ===== */
 (function(){
-  var SEL='[data-go="upcoming"].btn,#joinCommunities';
-  var calm=window.matchMedia('(prefers-reduced-motion:reduce)');
-  function hit(e){return e.target.closest&&e.target.closest(SEL)}
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var root=document.documentElement;
+  var SEL='button,.btn,a[href^="#"],summary,.mf-btn';
+  root.classList.add('enter');
+  setTimeout(function(){root.classList.remove('enter')},1300);
   function release(){document.querySelectorAll('.is-press').forEach(function(b){b.classList.remove('is-press')})}
   document.addEventListener('pointerdown',function(e){
-    var b=hit(e);if(!b||calm.matches)return;
+    var b=e.target.closest&&e.target.closest(SEL);if(!b||b.disabled)return;
     b.classList.add('is-press');
-    var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');
-    s.className='rip';s.setAttribute('aria-hidden','true');
+    var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2;
+    var w=document.createElement('span'),s=document.createElement('span');
+    w.className='rip-wrap';w.setAttribute('aria-hidden','true');s.className='rip';
+    w.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;border-radius:'+getComputedStyle(b).borderRadius+';color:'+getComputedStyle(b).color;
     s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
-    b.appendChild(s);setTimeout(function(){s.remove()},700);
-  });
+    w.appendChild(s);(b.closest('dialog')||document.body).appendChild(w);
+    setTimeout(function(){w.remove()},600);
+  },true);
   ['pointerup','pointercancel','dragend'].forEach(function(n){document.addEventListener(n,release)});
-  var timer;
+  addEventListener('scroll',function(){release();document.querySelectorAll('.rip-wrap').forEach(function(w){w.remove()})},{passive:true});
+  var timers=new WeakMap();
   document.addEventListener('click',function(e){
-    var b=hit(e),m=document.getElementById('modal');
-    if(m&&m.hidden)m.classList.remove('from-join');
-    if(!b||calm.matches)return;
-    if(b.id==='joinCommunities'){
-      if(m)m.classList.add('from-join');
-      return;
-    }
-    var u=document.getElementById('upcoming');if(!u)return;
+    var t=e.target.closest&&e.target.closest('[data-go],[data-sec],a[href^="#"]');if(!t)return;
+    var id=t.getAttribute('data-go')||(t.hasAttribute('data-sec')?'upcoming':(t.getAttribute('href')||'').slice(1));
+    var u=id&&document.getElementById(id);if(!u)return;
     u.classList.remove('arrive');void u.offsetWidth;u.classList.add('arrive');
-    clearTimeout(timer);timer=setTimeout(function(){u.classList.remove('arrive')},1200);
+    clearTimeout(timers.get(u));timers.set(u,setTimeout(function(){u.classList.remove('arrive')},1200));
   },true);
 })();
