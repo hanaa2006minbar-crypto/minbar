@@ -2712,4 +2712,73 @@ root.classList.remove('pre-en');
   document.getElementById("rfDlg").addEventListener(t,function(e){e.preventDefault()});
 });
 </script>
+<style id="foot-compact">
+.foot.mf .mf-in{padding-top:24px;padding-bottom:16px;grid-template-columns:1.3fr 1.5fr 1fr 1fr;font-size:14px}
+.foot.mf .mf-in>*{padding:0 16px}
+.foot.mf .mf-brand img{width:52px;height:52px}
+.foot.mf .mf-brand b{font-size:24px}
+.foot.mf .mf-brand span{font-size:13px}
+.foot.mf p{margin:8px 0 10px;line-height:1.7}
+.foot.mf .mf-follow{min-height:0;padding:3px 22px;font-size:13px;border-radius:10px}
+.foot.mf .mf-soc{gap:8px;margin-top:10px}
+.foot.mf .mf-soc a{width:32px;height:32px;border-radius:9px}
+.foot.mf .mf-soc svg{width:17px;height:17px}
+.foot.mf h4{font-size:17px;margin-bottom:10px}
+.foot.mf h4::after{width:40px;height:3px;margin-top:4px}
+.foot.mf .mf-col>a,.foot.mf .mf-col>button{min-height:0;margin-bottom:4px;line-height:1.7}
+.foot.mf .mf-bar{padding:10px 16px;gap:14px;font-size:13px}
+.foot.mf .mf-dev{padding:2px 14px;border-inline-width:2px}
+.foot.mf .mf-code{padding:2px 10px;border-radius:9px}
+.foot.mf .mf-wave{height:30px}
+@media(max-width:900px){.foot.mf .mf-in{grid-template-columns:1fr 1fr;row-gap:20px}}
+@media(max-width:560px){.foot.mf .mf-in>:first-child{grid-column:1/-1}.foot.mf .mf-in>*{padding:0 8px}}
+@media(pointer:coarse){.foot.mf .mf-col>a,.foot.mf .mf-col>button{min-height:32px}.foot.mf .mf-soc a{width:38px;height:38px}}
+</style>
+<script id="foot-i18n">
+(function(){
+  var EN={
+    "منصة رقمية تجمع المؤتمرات والندوات والفرص الأكاديمية.":"A digital platform for conferences, seminars and academic opportunities.",
+    "تابعنا":"Follow us","الأقسام":"Sections","عن المنصة":"About","من نحن":"Who we are","كيف تعمل منبر؟":"How does Minbar work?",
+    "الأسئلة الشائعة":"FAQ","اتصل بنا":"Contact us","تواصل معنا":"Get in touch","البريد الإلكتروني":"Email",
+    "اقتراحات وشكاوى":"Suggestions and complaints","دعم المستخدمين":"User support",
+    "© 2026 منبر — جميع الحقوق محفوظة.":"© 2026 Minbar. All rights reserved.","تطوير وتصميم: بن عمر أمين":"Designed and developed by Benomer Amine",
+    "إغلاق":"Close","الاسم":"Name","رسالتك":"Your message","إرسال":"Send",
+    "١. تصفّح الفعاليات القادمة.":"1. Browse upcoming events.",
+    "٢. ابحث بالعنوان أو المدينة أو الجهة المنظمة، وصفِّ حسب القسم وحالة التسجيل.":"2. Search by title, city or organiser, and filter by section and registration status.",
+    "٣. تابع آجال التسجيل عبر التنبيهات.":"3. Follow registration deadlines with alerts.",
+    "ما هي منصة منبر؟":"What is Minbar?",
+    "منصة رقمية تجمع المؤتمرات والملتقيات والندوات والأيام الدراسية وورشات العمل.":"A digital platform for conferences, forums, seminars, study days and workshops.",
+    "لمن المنصة؟":"Who is it for?","للباحثين والطلبة والمهندسين.":"Researchers, students and engineers.",
+    "هل تشمل فعاليات خارج الجزائر؟":"Does it include events outside Algeria?","نعم، في الجزائر والعالم.":"Yes, in Algeria and worldwide.",
+    "Facebook: قريبًا":"Facebook: coming soon","Instagram: قريبًا":"Instagram: coming soon","LinkedIn: قريبًا":"LinkedIn: coming soon","YouTube: قريبًا":"YouTube: coming soon",
+    "سيتوفر البريد قريبًا.":"Email coming soon.","لم تُرسل الرسالة: بريد المنصة غير مضبوط بعد.":"Message not sent: the platform email is not set up yet.",
+    "تحديث الواجهة":"Refresh page","تحديث الآن":"Refresh now","إلغاء":"Cancel",
+    "عند الضغط على «تحديث الآن» تُعاد تحميل الصفحة، فيظهر المحتوى المنشور وتُعاد الواجهة إلى ترتيبها.":"Pressing \"Refresh now\" reloads the page to show the published content and reset the layout.",
+    "أي نص كتبته ولم ترسله سيُمسح.":"Any text you typed but did not send will be cleared."
+  };
+  var AR={};Object.keys(EN).forEach(function(k){AR[EN[k]]=k});
+  var lang="ar";try{if(localStorage.getItem("minbar.lang")==="en")lang="en"}catch(e){}
+  function tr(s){var k=s.trim();var ar=EN[k]?k:AR[k];if(!ar)return s;return s.replace(k,lang==="en"?EN[ar]:ar)}
+  var roots=[].slice.call(document.querySelectorAll(".foot.mf .mf-bar,.foot.mf p,.foot.mf .mf-follow,.foot.mf .mf-col,.mf-dlg"));
+  roots.forEach(function(r){if(r.id!=="footLinks")r.setAttribute("data-notr","")});
+  var obs=new MutationObserver(apply);
+  function apply(){
+    obs.disconnect();
+    roots.forEach(function(r){
+      var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n;
+      while((n=w.nextNode())){var v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
+      r.querySelectorAll("[placeholder],[aria-label]").forEach(function(el){
+        ["placeholder","aria-label"].forEach(function(a){var o=el.getAttribute(a);if(o&&tr(o)!==o)el.setAttribute(a,tr(o))});
+      });
+      if(r.classList.contains("mf-dlg")){r.dir=lang==="en"?"ltr":"rtl";r.lang=lang}
+    });
+    roots.forEach(function(r){obs.observe(r,{childList:true,subtree:true,characterData:true})});
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("#langMenu [data-l]");
+    if(b){lang=b.getAttribute("data-l");setTimeout(apply,50)}
+  },true);
+  apply();
+})();
+</script>
 </body></html>
