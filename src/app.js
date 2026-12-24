@@ -1054,7 +1054,7 @@
   if(btn)btn.addEventListener('click',function(){set(!on,true)});
   var saved=null;try{saved=localStorage.getItem('minbar.snow')}catch(e){}
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  set(saved?saved==='on':!calm);
+  set(saved?saved==='on':!calm&&!matchMedia('(max-width:700px)').matches);
 })();
 
 /* Blur خفيف: الأقسام تتوضح وهي داخلة للشاشة */
