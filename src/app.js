@@ -1074,44 +1074,6 @@
   });
 })();
 
-/* الشريط العلوي على شكل غيمة */
-(function(){
-  var head=document.querySelector('.head');if(!head)return;
-  var light='--cl1:#FFFCF4;--cl2:#F6EFDD;--clb1:#E4EFDD;--clb2:#BFD4B9';
-  var dark='--cl1:#2A251A;--cl2:#1E1A12;--clb1:#24302A;--clb2:#18221D';
-  var st=document.createElement('style');
-  st.textContent='.head{'+light+';background:var(--bg,#fff);border-bottom-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:24px;padding-bottom:18px}'
-    +':root[data-theme="dark"] .head{'+dark+'}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .head{'+dark+'}}'
-    +'.head>.cloudbg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}';
-  document.head.appendChild(st);
-  var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
-  svg.setAttribute('class','cloudbg');svg.setAttribute('aria-hidden','true');
-  head.insertBefore(svg,head.firstChild);
-  function draw(){
-    var W=head.clientWidth,H=head.clientHeight;if(!W||!H)return;
-    function c(x,y,r){return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'"/>'}
-    var top=Math.min(28,H*.32),bot=H-17,i,x,r,back='',front='';
-    var unit=Math.max(150,Math.min(290,W/4)),n=Math.ceil(W/unit),u=W/n;
-    for(i=0;i<n;i++){
-      var o=i*u,big=Math.min(46,u*.22,(H-6)/2)*(i%2?.9:1);
-      /* غيمة خلفية خضراء في الفراغ */
-      back+=c(o+u*.68,top+10,Math.min(25,u*.13))+c(o+u*.84,top+8,Math.min(31,u*.16,top+6))+c(o+u*.98,top+14,Math.min(20,u*.1));
-      /* انتفاخ كبير وحوله انتفاخات أصغر */
-      front+=c(o+u*.28,Math.max(big+2,top+10),big)+c(o+u*.1,top+19,Math.min(27,u*.14))+c(o+u*.47,top+20,Math.min(29,u*.15))+c(o+u*.66,top+27,Math.min(22,u*.12))+c(o+u*.86,top+26,Math.min(25,u*.13));
-    }
-    for(x=36,i=0;x<W-30;i++){r=Math.min([26,20,30,22][i%4],(bot-top)/2);front+=c(x,bot-r*.65,r);x+=r*1.8}
-    front+=c(W-28,(top+bot)/2+3,Math.min(26,(bot-top)/2))+c(28,(top+bot)/2+3,Math.min(26,(bot-top)/2));
-    front+='<rect x="18" y="'+(top+8)+'" width="'+Math.max(0,W-36)+'" height="'+Math.max(0,bot-top-14)+'" rx="18"/>';
-    function grad(id,a,b){return '<linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="'+H+'"><stop offset="0" style="stop-color:var('+a+')"/><stop offset="1" style="stop-color:var('+b+')"/></linearGradient>'}
-    svg.setAttribute('viewBox','0 0 '+W+' '+H);
-    svg.innerHTML='<defs>'+grad('clf','--cl1','--cl2')+grad('clk','--clb1','--clb2')+'</defs>'
-      +'<g fill="url(#clk)" style="filter:drop-shadow(0 1px 3px rgba(80,100,70,.18))">'+back+'</g>'
-      +'<g fill="url(#clf)" style="filter:drop-shadow(0 4px 6px rgba(120,100,60,.2))">'+front+'</g>';
-  }
-  draw();
-  if(window.ResizeObserver)new ResizeObserver(draw).observe(head);else addEventListener('resize',draw);
-})();
-
 /* ===== حركة زرّي الهيرو ===== */
 (function(){
   var SEL='[data-go="upcoming"].btn,#joinCommunities';
