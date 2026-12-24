@@ -522,11 +522,9 @@
   var AR={};Object.keys(EN).forEach(function(k){AR[EN[k]]=k});
   var lang="ar";try{if(localStorage.getItem("minbar.lang")==="en")lang="en"}catch(e){}
   function tr(s){var k=s.trim();var ar=EN[k]?k:AR[k];if(!ar)return s;return s.replace(k,lang==="en"?EN[ar]:ar)}
-  var roots=[].slice.call(document.querySelectorAll(".foot.mf .mf-bar,.foot.mf p,.foot.mf .mf-follow,.foot.mf .mf-col,.mf-dlg"));
-  roots.forEach(function(r){if(r.id!=="footLinks")r.setAttribute("data-notr","")});
-  var obs=new MutationObserver(apply);
+  var roots=[].slice.call(document.querySelectorAll(".foot.mf .mf-bar,.foot.mf p,.foot.mf .mf-follow,.foot.mf .mf-col:not(#footLinks),.mf-dlg"));
+  roots.forEach(function(r){r.setAttribute("data-notr","")});
   function apply(){
-    obs.disconnect();
     roots.forEach(function(r){
       var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n;
       while((n=w.nextNode())){var v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
@@ -535,12 +533,13 @@
       });
       if(r.classList.contains("mf-dlg")){r.dir=lang==="en"?"ltr":"rtl";r.lang=lang}
     });
-    roots.forEach(function(r){obs.observe(r,{childList:true,subtree:true,characterData:true})});
   }
   document.addEventListener("click",function(e){
     var b=e.target.closest("#langMenu [data-l]");
-    if(b){lang=b.getAttribute("data-l");setTimeout(apply,50)}
+    if(b)lang=b.getAttribute("data-l");
+    setTimeout(apply,b?80:0);
   },true);
+  document.addEventListener("submit",function(){setTimeout(apply,0)},true);
   apply();
 })();
 </script>
