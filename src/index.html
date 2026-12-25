@@ -82,7 +82,7 @@
 </div>
 <style>
 #intro{position:fixed;inset:0;z-index:2147483000;background:#03140c;transition:opacity .6s,background-color .4s}
-#intro video{width:100%;height:100%;object-fit:contain;display:block}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 #intro.light{background:#e6e4d7}
 #intro.out{opacity:0;pointer-events:none}
 #intro .in-bar{position:absolute;inset-inline:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:12px}
