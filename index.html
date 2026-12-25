@@ -2873,4 +2873,48 @@ root.classList.remove('pre-en');
   apply();
 })();
 </script>
+<style id="snd-style">
+#sndT{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9000;width:44px;height:44px;border-radius:50%;border:1px solid #D9B45B;background:#0F3D2E;color:#F7F0DD;font-size:20px;cursor:pointer}
+#sndT.off{opacity:.6;text-decoration:line-through}
+</style>
+<button type="button" id="sndT" data-notr aria-label="الصوت">♪</button>
+<script id="snd-script">
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext,b=document.getElementById("sndT");
+  if(!AC){b.remove();return}
+  var ctx,master,on=true;
+  try{on=localStorage.getItem("minbar.sound")!=="off"}catch(e){}
+  function paint(){b.classList.toggle("off",!on);b.setAttribute("aria-pressed",on)}
+  function init(){
+    if(ctx)return;
+    ctx=new AC();
+    master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+    var f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.value=700;f.connect(master);
+    [220,277.18,329.63].forEach(function(hz,i){
+      var o=ctx.createOscillator(),g=ctx.createGain(),l=ctx.createOscillator(),d=ctx.createGain();
+      o.type="sine";o.frequency.value=hz;g.gain.value=.012;
+      l.frequency.value=.05+i*.03;d.gain.value=.008;l.connect(d);d.connect(g.gain);
+      o.connect(g);g.connect(f);o.start();l.start();
+    });
+  }
+  function level(){master.gain.setTargetAtTime(on?1:0,ctx.currentTime,.4)}
+  function tap(){
+    var t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(660,t);o.frequency.exponentialRampToValueAtTime(440,t+.08);
+    g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);
+    o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.13);
+  }
+  function act(e){
+    var el=e.target.closest&&e.target.closest("button,a,[role=button]");
+    if(el===b){on=!on;try{localStorage.setItem("minbar.sound",on?"on":"off")}catch(x){}paint()}
+    if(!ctx&&!on)return;
+    init();if(ctx.state!=="running")ctx.resume();
+    level();
+    if(on&&el)tap();
+  }
+  document.addEventListener("click",act,true);
+  document.addEventListener("visibilitychange",function(){if(ctx)document.hidden?ctx.suspend():ctx.resume()});
+  paint();
+})();
+</script>
 </body></html>
