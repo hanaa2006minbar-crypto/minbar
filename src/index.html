@@ -77,7 +77,7 @@
 }
 </style>
 </head><body><div id="intro" data-notr role="dialog" aria-label="منبر">
-<video src="assets/intro.mp4" muted autoplay playsinline preload="auto"></video>
+<video muted autoplay playsinline preload="auto"><source src="assets/intro.mp4" type="video/mp4"><source src="intro.mp4" type="video/mp4"></video>
 <div class="in-bar"><button type="button" id="inSound">تشغيل الصوت</button><button type="button" id="inSkip">تخطي</button></div>
 </div>
 <style>
@@ -92,20 +92,18 @@ html.intro-on{overflow:hidden}
 <script>
 (function(){
   var box=document.getElementById("intro"),v=box.querySelector("video"),snd=document.getElementById("inSound"),skip=document.getElementById("inSkip"),root=document.documentElement,done=false;
-  var seen=false;try{seen=sessionStorage.getItem("minbar.intro")==="1"}catch(e){}
-  if(seen||matchMedia("(prefers-reduced-motion: reduce)").matches){box.remove();return}
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){box.remove();return}
   var en=false;try{en=localStorage.getItem("minbar.lang")==="en"}catch(e){}
   if(en){skip.textContent="Skip";snd.textContent="Sound on"}
   root.classList.add("intro-on");
   function close(){
     if(done)return;done=true;
-    try{sessionStorage.setItem("minbar.intro","1")}catch(e){}
     v.pause();box.classList.add("out");root.classList.remove("intro-on");
     setTimeout(function(){box.remove()},650);
   }
   skip.onclick=close;
   snd.onclick=function(){v.muted=false;v.play();snd.hidden=true};
-  v.onended=close;v.onerror=close;
+  v.onended=close;v.onerror=close;v.querySelector("source:last-of-type").onerror=close;
   v.ontimeupdate=function(){box.classList.toggle("light",v.currentTime>=7.2)};
   var p=v.play();if(p&&p.catch)p.catch(close);
   setTimeout(function(){if(v.currentTime<.1)close()},5000);
