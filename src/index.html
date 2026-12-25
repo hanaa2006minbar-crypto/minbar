@@ -78,14 +78,17 @@
 </style>
 </head><body><div id="intro" data-notr role="dialog" aria-label="منبر">
 <video muted autoplay playsinline preload="auto"><source src="src/intro.mp4" type="video/mp4"></video>
+<video class="in-bg" muted playsinline preload="auto" aria-hidden="true"><source src="src/intro.mp4" type="video/mp4"></video>
 <div class="in-bar"><button type="button" id="inSound">تشغيل الصوت</button><button type="button" id="inSkip">تخطي</button></div>
 </div>
 <style>
 #intro{position:fixed;inset:0;z-index:2147483000;background:#03140c;transition:opacity .6s,background-color .4s}
-#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;z-index:1}
+#intro{overflow:hidden}
+#intro video.in-bg{object-fit:cover;filter:blur(24px);transform:scale(1.15);z-index:0;pointer-events:none}
 #intro.light{background:#e6e4d7}
 #intro.out{opacity:0;pointer-events:none}
-#intro .in-bar{position:absolute;inset-inline:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:12px}
+#intro .in-bar{z-index:2;position:absolute;inset-inline:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:12px}
 #intro button{min-height:44px;padding:8px 22px;border-radius:999px;border:1px solid #D9B45B;background:#0F3D2E;color:#F7F0DD;font:600 15px var(--font-ar,sans-serif);cursor:pointer}
 html.intro-on{overflow:hidden}
 </style>
@@ -103,6 +106,9 @@ html.intro-on{overflow:hidden}
   }
   skip.onclick=close;
   snd.onclick=function(){v.muted=false;v.play();snd.hidden=true};
+  var bg=box.querySelector(".in-bg");
+  v.onplaying=function(){bg.currentTime=v.currentTime;var q=bg.play();if(q&&q.catch)q.catch(function(){})};
+  v.onwaiting=v.onpause=function(){bg.pause()};
   v.onended=close;v.onerror=close;v.querySelector("source:last-of-type").onerror=close;
   v.ontimeupdate=function(){box.classList.toggle("light",v.currentTime>=7.2)};
   var p=v.play();if(p&&p.catch)p.catch(close);
