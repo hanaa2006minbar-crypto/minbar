@@ -76,6 +76,48 @@
   .btn,.chip,.mf-follow,.mf-col>a,.mf-col>button{min-height:44px}
 }
 </style>
+<style id="story-css">
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:start}
+.story>h3{grid-column:1/-1;font-family:var(--font-disp);font-size:2rem;margin:0 0 12px;text-align:center}
+.st-stage{position:sticky;top:110px;height:440px;border-radius:26px;overflow:hidden;background:linear-gradient(165deg,#0F3D2E,#0A2A1F);color:#F6F0E1}
+.st-chip{position:absolute;top:50%;left:50%;width:0;height:0;transition:transform .7s cubic-bezier(.3,.8,.3,1)}
+.st-chip>span{position:absolute;transform:translate(-50%,-50%);width:max-content;padding:6px 16px;border-radius:12px;background:#F6F0E1;color:#0F3D2E;font-weight:700;transition:min-width .7s,background .4s}
+/* 0: متفرقة */
+.st-chip:nth-of-type(2){transform:translate(-80px,-150px) rotate(-14deg)}
+.st-chip:nth-of-type(3){transform:translate(85px,-85px) rotate(11deg)}
+.st-chip:nth-of-type(4){transform:translate(-70px,0) rotate(8deg)}
+.st-chip:nth-of-type(5){transform:translate(60px,80px) rotate(-9deg)}
+.st-chip:nth-of-type(6){transform:translate(-45px,155px) rotate(13deg)}
+/* 1: تصطف كدرجات المنبر */
+.story[data-step="1"] .st-chip{transform:translate(0,calc(var(--i)*52px - 104px))}
+.story[data-step="1"] .st-chip>span{min-width:calc(130px + var(--i)*28px);text-align:center}
+/* 2: حول العالم */
+.story[data-step="2"] .st-chip:nth-of-type(2){transform:translate(0,-160px)}
+.story[data-step="2"] .st-chip:nth-of-type(3){transform:translate(90px,-65px)}
+.story[data-step="2"] .st-chip:nth-of-type(4){transform:translate(70px,110px)}
+.story[data-step="2"] .st-chip:nth-of-type(5){transform:translate(-70px,110px)}
+.story[data-step="2"] .st-chip:nth-of-type(6){transform:translate(-90px,-65px)}
+/* 3: التنبيه */
+.story[data-step="3"] .st-chip{transform:translate(0,calc(var(--i)*48px - 46px))}
+.story[data-step="3"] .st-chip>span{min-width:200px;text-align:center}
+.story[data-step="3"] .st-chip:nth-of-type(2)>span{background:#C8A24A;color:#2A2108}
+.st-ring{position:absolute;top:50%;left:50%;width:220px;height:220px;margin:-110px;border-radius:50%;border:2px dashed #C8A24A;opacity:0;transition:opacity .5s}
+.st-stage .st-mid{position:absolute;top:50%;left:50%;width:72px;height:72px;margin:-36px;color:#C8A24A;opacity:0;transition:opacity .5s}
+.st-stage .st-bell{top:70px}
+.story[data-step="2"] :is(.st-ring,.st-globe),.story[data-step="3"] .st-bell{opacity:1}
+.st-steps{list-style:none;margin:0;padding:0}
+.st-steps li{min-height:440px;display:flex;flex-direction:column;justify-content:center}
+.st-steps h4{font-family:var(--font-disp);font-size:1.6rem;margin:0 0 8px;border-inline-start:4px solid transparent;padding-inline-start:12px}
+.st-steps li.on h4{border-color:var(--gold)}
+.st-steps p{color:var(--muted);margin:0;padding-inline-start:16px}
+@media(max-width:700px){
+.story{display:block}
+.st-stage{top:calc(76px + env(safe-area-inset-top,0px));height:380px;z-index:2}
+.st-steps li{min-height:65vh;justify-content:flex-start;padding-top:28px}
+}
+@media(max-height:600px){.st-stage{position:relative;top:0}}
+@media(prefers-reduced-motion:reduce){.story *{transition:none!important}}
+</style>
 </head><body>
 
 
@@ -219,15 +261,25 @@
       <p>العلم يحتاج منبرًا يصل إلى أصحابه. نجمع الفرص العلمية في مكان واحد حتى لا تضيع على أحد.</p>
     </div>
     <div class="intro stack">
-      <div class="glass info">
-        <span class="sq"><svg class="i" style="width:26px;height:26px"><use href="#i-globe"/></svg></span>
-        <h3>ما هي منصة منبر؟</h3>
-        <p>منبر منصة رقمية تجمع المؤتمرات والملتقيات والندوات والأيام الدراسية وورشات العمل في مكان واحد. تتيح للباحثين والطلبة والمهندسين اكتشاف الفرص العلمية والأكاديمية في الجزائر والعالم، ومعرفة مواعيد الانعقاد وآخر آجال التسجيل بوضوح.</p>
-        <div class="feats">
-          <div class="feat"><span class="sm"><svg class="i"><use href="#i-bell"/></svg></span><div><b>آجال لا تفوتك</b><span>تنبيهات قبل انتهاء التسجيل في الفعاليات التي تتابعها.</span></div></div>
-          <div class="feat"><span class="sm"><svg class="i"><use href="#i-globe"/></svg></span><div><b>الجزائر والعالم</b><span>ملتقيات وطنية ومؤتمرات دولية وورشات تدريب في قائمة واحدة.</span></div></div>
-        </div>
-      </div>
+      <div class="story" data-step="0">
+  <h3>ما هي منصة منبر؟</h3>
+  <div class="st-stage" aria-hidden="true">
+    <span class="st-ring"></span>
+    <span class="st-chip" style="--i:0"><span>المؤتمرات</span></span>
+    <span class="st-chip" style="--i:1"><span>الملتقيات</span></span>
+    <span class="st-chip" style="--i:2"><span>الندوات</span></span>
+    <span class="st-chip" style="--i:3"><span>الأيام الدراسية</span></span>
+    <span class="st-chip" style="--i:4"><span>ورشات العمل</span></span>
+    <svg class="i st-mid st-globe"><use href="#i-globe"/></svg>
+    <svg class="i st-mid st-bell"><use href="#i-bell"/></svg>
+  </div>
+  <ol class="st-steps">
+    <li><h4>العلم يحتاج منبرًا</h4><p>فرص كثيرة متفرقة: مؤتمرات وملتقيات وندوات وأيام دراسية وورشات، وقد تضيع قبل أن تصل إلى أصحابها.</p></li>
+    <li><h4>مكان واحد يجمعها</h4><p>منبر منصة رقمية تتيح للباحثين والطلبة والمهندسين اكتشاف الفرص العلمية والأكاديمية ومعرفة مواعيد انعقادها.</p></li>
+    <li><h4>الجزائر والعالم</h4><p>ملتقيات وطنية ومؤتمرات دولية وورشات تدريب في قائمة واحدة.</p></li>
+    <li><h4>آجال لا تفوتك</h4><p>تعرف آخر آجال التسجيل بوضوح، وتصلك تنبيهات قبل انتهائه في الفعاليات التي تتابعها.</p></li>
+  </ol>
+</div>
       <div class="vis founder">
         <div class="vtop"><span>MINBAR PLATFORM</span><span class="pill"><svg class="i"><use href="#i-spark"/></svg>عن صاحبة المنصة</span></div>
         <div class="fid">
@@ -317,6 +369,21 @@
 <!--EVENTS--><script src="app.js"></script>
 
 
+<script id="story-js">
+(function(){
+  var s=document.querySelector(".story");if(!s)return;
+  var items=[].slice.call(s.querySelectorAll(".st-steps li")),tick=false;
+  function update(){
+    tick=false;
+    var small=matchMedia("(max-width:700px)").matches,line=innerHeight*(small?.85:.55),n=0;
+    items.forEach(function(li,i){if(li.getBoundingClientRect().top<line)n=i});
+    s.setAttribute("data-step",n);
+    items.forEach(function(li,i){li.classList.toggle("on",i===n)});
+  }
+  function ask(){if(!tick){tick=true;requestAnimationFrame(update)}}
+  addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);update();
+})();
+</script>
 <script src="i18n.js"></script>
 <script>
 (function () {

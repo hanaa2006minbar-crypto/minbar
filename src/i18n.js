@@ -1,5 +1,15 @@
 (function(){
 var D={
+"العلم يحتاج منبرًا":"Knowledge needs a platform",
+"فرص كثيرة متفرقة: مؤتمرات وملتقيات وندوات وأيام دراسية وورشات، وقد تضيع قبل أن تصل إلى أصحابها.":"Many scattered opportunities: conferences, forums, seminars, study days and workshops, which may be missed before reaching the right people.",
+"مكان واحد يجمعها":"One place for all of them",
+"منبر منصة رقمية تتيح للباحثين والطلبة والمهندسين اكتشاف الفرص العلمية والأكاديمية ومعرفة مواعيد انعقادها.":"Minbar is a digital platform where researchers, students and engineers discover scientific and academic opportunities and their dates.",
+"تعرف آخر آجال التسجيل بوضوح، وتصلك تنبيهات قبل انتهائه في الفعاليات التي تتابعها.":"See registration deadlines clearly and get alerts before they close for the events you follow.",
+"المؤتمرات":"Conferences",
+"الملتقيات":"Forums",
+"الندوات":"Seminars",
+"الأيام الدراسية":"Study days",
+"ورشات العمل":"Workshops",
 "الثلج":"Snow",
 "القائمة الجانبية":"Side menu","فتح القائمة":"Open menu","إغلاق القائمة":"Close menu","طي القائمة":"Collapse menu","توسيع القائمة":"Expand menu","المؤتمرات والملتقيات":"Conferences and forums","الرئيسية":"Home","تعريف المنصة":"About","المجتمعات":"Communities","انضم إلينا":"Join us","انضمام":"Join",
 "اقرأ المزيد":"Read more","عرض أقل":"Show less",
