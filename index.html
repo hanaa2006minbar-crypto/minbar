@@ -1182,25 +1182,26 @@ button,.btn,a[href^="#"],summary,.mf-btn{-webkit-tap-highlight-color:transparent
 </head><body><div id="intro" data-notr role="dialog" aria-label="منبر">
 <video muted autoplay playsinline preload="auto"><source src="src/intro.mp4" type="video/mp4"></video>
 <video class="in-bg" muted playsinline preload="auto" aria-hidden="true"><source src="src/intro.mp4" type="video/mp4"></video>
-<div class="in-bar"><button type="button" id="inSound">تشغيل الصوت</button><button type="button" id="inSkip">تخطي</button></div>
+<div class="in-bar"><button type="button" id="inSkip">تخطي</button></div>
 </div>
 <style>
 #intro{position:fixed;inset:0;z-index:2147483000;background:#03140c;transition:opacity .6s,background-color .4s}
 #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;z-index:1}
 #intro{overflow:hidden}
-#intro video.in-bg{object-fit:cover;filter:blur(24px);transform:scale(1.15);z-index:0;pointer-events:none}
+#intro video.in-bg{object-fit:cover;filter:blur(32px) brightness(.85) saturate(1.1);transform:scale(1.15);z-index:0;pointer-events:none}
 #intro.light{background:#e6e4d7}
+#intro.light video.in-bg{filter:blur(32px)}
 #intro.out{opacity:0;pointer-events:none}
 #intro .in-bar{z-index:2;position:absolute;inset-inline:0;bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:12px}
-#intro button{min-height:44px;padding:8px 22px;border-radius:999px;border:1px solid #D9B45B;background:#0F3D2E;color:#F7F0DD;font:600 15px var(--font-ar,sans-serif);cursor:pointer}
+#intro button{min-height:44px;padding:8px 28px;border-radius:999px;border:1px solid rgba(217,180,91,.7);background:rgba(15,61,46,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#F7F0DD;font:600 15px var(--font-ar,sans-serif);cursor:pointer}
 html.intro-on{overflow:hidden}
 </style>
 <script>
 (function(){
-  var box=document.getElementById("intro"),v=box.querySelector("video"),snd=document.getElementById("inSound"),skip=document.getElementById("inSkip"),root=document.documentElement,done=false;
+  var box=document.getElementById("intro"),v=box.querySelector("video"),skip=document.getElementById("inSkip"),root=document.documentElement,done=false;
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){box.remove();return}
   var en=false;try{en=localStorage.getItem("minbar.lang")==="en"}catch(e){}
-  if(en){skip.textContent="Skip";snd.textContent="Sound on"}
+  if(en){skip.textContent="Skip"}
   root.classList.add("intro-on");
   function close(){
     if(done)return;done=true;
@@ -1208,10 +1209,11 @@ html.intro-on{overflow:hidden}
     setTimeout(function(){box.remove()},650);
   }
   skip.onclick=close;
-  snd.onclick=function(){v.muted=false;v.play();snd.hidden=true};
   var bg=box.querySelector(".in-bg");
   v.onplaying=function(){bg.currentTime=v.currentTime;var q=bg.play();if(q&&q.catch)q.catch(function(){})};
   v.onwaiting=v.onpause=function(){bg.pause()};
+  function fit(){if(!v.videoWidth)return;var r=(v.videoWidth/v.videoHeight)/(box.clientWidth/box.clientHeight);v.style.objectFit=Math.min(r,1/r)>.9?"cover":"contain"}
+  v.onloadedmetadata=fit;addEventListener("resize",fit);fit();
   v.onended=close;v.onerror=close;v.querySelector("source:last-of-type").onerror=close;
   v.ontimeupdate=function(){box.classList.toggle("light",v.currentTime>=7.2)};
   var p=v.play();if(p&&p.catch)p.catch(close);
